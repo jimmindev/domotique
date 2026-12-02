@@ -14,7 +14,7 @@ Supports de formation : présentations et travaux pratiques à faire dans le nav
 | `jour-1/tp1/` | TP1 : reconnaître des messages suspects |
 | `jour-1/tp2/` | TP2 : bonnes ou mauvaises pratiques |
 | `jour-1/tp3/` | TP3 : risques sur le plan d'une maison |
-| `jour-1/missions/` | Missions en plus : rechercher et communiquer |
+| `jour-1/missions/` | Pour aller plus loin : des défis à choisir |
 | `jour-1/faire-le-point/` | Dix questions pour faire le point, non notées |
 
 Les réponses saisies restent dans le navigateur du poste : rien n'est noté ni envoyé.
