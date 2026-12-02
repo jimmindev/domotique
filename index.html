@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cybersécurité du bâtiment connecté · TEBCC</title><meta name="description" content="Supports de formation à la cybersécurité des équipements du bâtiment connecté (TEBCC).">
+<script>try{var t=localStorage.getItem('tebcc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#eef3f8,#08111f);--panel:light-dark(#fbfdff,#0d1b2e);--line:light-dark(#d5e1ec,#1d3a5c);
 --ink:light-dark(#0f1b2d,#e6f1fb);--soft:light-dark(#4a5b6e,#a9bdd2);--accent:light-dark(#0e7490,#22d3ee);
 --ok:light-dark(#047857,#34d399);--mid:light-dark(#b45309,#fbbf24);--head:#08111f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
 header{background:var(--head);color:#e6f1fb;padding:clamp(18px,2.4vw,30px) clamp(16px,3.5vw,56px)}
@@ -32,10 +34,11 @@ ul.sites{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:r
 ul.sites a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:12px;color:var(--accent);font-weight:600;text-decoration:none;background:var(--panel);overflow-wrap:anywhere}
 ul.sites small{display:block;color:var(--soft);font-weight:400}
 footer{padding:0 clamp(16px,3.5vw,56px) 32px;color:var(--soft);font-size:14px}
-</style></head><body>
-<header><div class="wrap"><div class="tag">TEBCC · CYBERSÉCURITÉ · 4 JOURNÉES</div>
+header .wrap{position:relative}.theme{position:absolute;top:0;right:0;font:600 13px Inter,Arial,sans-serif;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #1d3a5c;background:transparent;color:#e6f1fb;cursor:pointer}.theme:hover{border-color:#22d3ee;color:#22d3ee}.theme:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}@media(max-width:560px){.theme{position:static;float:right;margin:0 0 8px 12px}}</style></head><body>
+<header><div class="wrap"><button type="button" id="theme" class="theme" aria-label="Changer de thème : clair ou sombre">Mode sombre</button><div class="tag">TEBCC · CYBERSÉCURITÉ · 4 JOURNÉES</div>
 <h1>Cybersécurité du bâtiment connecté</h1>
 <p>Cours et travaux pratiques, à faire dans le navigateur.</p></div></header>
 <main><div class="wrap"><div class="grid"><a class="tile" href="jour-1/"><p class="when">JOUR 1 · 7 H</p><b>Comprendre les risques</b><span>Menaces courantes, mots de passe, risques des équipements connectés.</span></a><div class="tile off"><p class="when">JOUR 2 · 7 H</p><b>Réseaux et domotique</b><span>Adresse IP, routeur, switch, KNX. Bientôt en ligne.</span></div><div class="tile off"><p class="when">JOUR 3 · 7 H</p><b>Protéger une installation</b><span>Comptes, Wi-Fi, pare-feu, mises à jour. Bientôt en ligne.</span></div><div class="tile off"><p class="when">JOUR 4 · 7 H</p><b>Contrôler et réagir</b><span>Contrôles de sécurité, incidents, compte rendu. Bientôt en ligne.</span></div></div></div></main>
 <footer><div class="wrap">Formation animée par Jimmy Inthalangsy.</div></footer>
+<script>(()=>{const b=document.getElementById('theme');if(!b)return;const r=document.documentElement;const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const maj=()=>{b.textContent=cur()==='dark'?'Mode clair':'Mode sombre'};b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('tebcc-theme',n)}catch(e){}maj()});maj()})();</script>
 </body></html>

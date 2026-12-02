@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Présentation complète · Jour 1 · Cybersécurité TEBCC</title><meta name="description" content="Diapos de la formation cybersécurité TEBCC, Jour 1.">
+<script>try{var t=localStorage.getItem('tebcc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#eef3f8,#08111f);--panel:light-dark(#fbfdff,#0d1b2e);--line:light-dark(#d5e1ec,#1d3a5c);
 --ink:light-dark(#0f1b2d,#e6f1fb);--soft:light-dark(#4a5b6e,#a9bdd2);--accent:light-dark(#0e7490,#22d3ee);
 --ok:light-dark(#047857,#34d399);--mid:light-dark(#b45309,#fbbf24);--head:#08111f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
 header{background:var(--head);color:#e6f1fb;padding:clamp(18px,2.4vw,30px) clamp(16px,3.5vw,56px)}
@@ -32,7 +34,7 @@ ul.sites{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:r
 ul.sites a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:12px;color:var(--accent);font-weight:600;text-decoration:none;background:var(--panel);overflow-wrap:anywhere}
 ul.sites small{display:block;color:var(--soft);font-weight:400}
 footer{padding:0 clamp(16px,3.5vw,56px) 32px;color:var(--soft);font-size:14px}
-
+header .wrap{position:relative}.theme{position:absolute;top:0;right:0;font:600 13px Inter,Arial,sans-serif;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #1d3a5c;background:transparent;color:#e6f1fb;cursor:pointer}.theme:hover{border-color:#22d3ee;color:#22d3ee}.theme:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}@media(max-width:560px){.theme{position:static;float:right;margin:0 0 8px 12px}}
 .stage{background:var(--head);border-radius:16px;padding:clamp(6px,1vw,12px);width:min(100%,calc((100vh - 300px)*16/9));min-width:min(100%,320px);margin:0 auto}
 .stage img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:#0d1b2e;cursor:pointer}
 .bar{display:flex;align-items:center;justify-content:center;gap:10px 24px;flex-wrap:wrap;margin-top:12px}
@@ -53,7 +55,7 @@ button:disabled{opacity:.45;cursor:default}
 .suite{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
 .suite .go{margin-left:auto}
 </style></head><body>
-<header><div class="wrap"><p class="back"><a href="../">← Le parcours du Jour 1</a></p><div class="tag">TEBCC · CYBERSÉCURITÉ · JOUR 1</div>
+<header><div class="wrap"><button type="button" id="theme" class="theme" aria-label="Changer de thème : clair ou sombre">Mode sombre</button><p class="back"><a href="../">← Le parcours du Jour 1</a></p><div class="tag">TEBCC · CYBERSÉCURITÉ · JOUR 1</div>
 <h1>La présentation complète du Jour 1</h1></div></header>
 <main><div class="wrap">
 <div class="stage"><img id="cur" src="diapos/d-01.jpg" width="1601" height="900" alt="Diapo 1 : Comprendre les risques"></div>
@@ -88,4 +90,5 @@ const depuis=()=>(parseInt(location.hash.slice(1))||1)-1;
 addEventListener('hashchange',()=>show(depuis(),false));show(depuis(),false);
 }
 </script>
+<script>(()=>{const b=document.getElementById('theme');if(!b)return;const r=document.documentElement;const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const maj=()=>{b.textContent=cur()==='dark'?'Mode clair':'Mode sombre'};b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('tebcc-theme',n)}catch(e){}maj()});maj()})();</script>
 </body></html>
