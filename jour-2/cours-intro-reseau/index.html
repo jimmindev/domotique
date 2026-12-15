@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours d'intro : adresses IP, ports et réseaux · Jour 2</title>
+<script>try{var t=localStorage.getItem('tebcc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--bg:#EEF3F8;--panel:#ffffff;--ink:#0D1B2A;--dim:#5A6b7d;--line:#D8E2EC;--teal:#0E7490;--teal2:#0891B2;--green:#047857;--amber:#B45309;--red:#DC2626;--chip:#E6EEF5}
+html[data-theme="dark"]{--bg:#0B1420;--panel:#111F30;--ink:#E6EEF6;--dim:#90A4B8;--line:#1E3147;--teal:#22D3EE;--teal2:#67E8F9;--green:#34D399;--amber:#FBBF24;--red:#F87171;--chip:#0A1726}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Inter",system-ui,Segoe UI,Roboto,sans-serif}
+.head{background:#0B1420;color:#E6EEF6;padding:22px 20px}
+.head .wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.head a.back{color:#22D3EE;text-decoration:none;font:600 .9rem/1 "Inter",sans-serif}
+.head .eyebrow{color:#22D3EE;font:600 .75rem/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
+.head h1{font:700 2.1rem/1.2 "Space Grotesk",system-ui,sans-serif;margin:4px 0 0}
+.theme{align-self:flex-end;background:transparent;border:1px solid #27374a;color:#cfe0ee;border-radius:999px;padding:8px 14px;font:600 .8rem/1 "Inter",sans-serif;cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:30px 20px 60px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 32px;margin:0 0 22px}
+h2{font:700 1.5rem/1.25 "Space Grotesk",sans-serif;margin:0 0 4px}
+.k{font:600 .72rem/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 14px}
+p{margin:0 0 10px}
+.dim{color:var(--dim)}
+.lead{font-size:1.05rem;color:var(--dim)}
+.mono{font-family:"JetBrains Mono",monospace}
+b.t{color:var(--teal)}
+.note{border-left:3px solid var(--teal);padding:4px 0 4px 16px;margin:16px 0 4px;color:var(--dim)}
+.chez{background:var(--chip);border:1px dashed var(--line);border-radius:12px;padding:16px 18px;margin:16px 0 0;font-size:.98rem}
+.chez b{color:var(--teal)}
+svg{max-width:100%;height:auto;display:block;margin:18px auto 6px}
+.cap{text-align:center;color:var(--dim);font-size:.88rem;margin:0 0 4px}
+table{width:100%;border-collapse:collapse;margin:8px 0 0;font-size:.95rem}
+th,td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .75rem/1.3 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+td b{color:var(--teal)}
+.pill{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font:600 .8rem/1.4 "JetBrains Mono",monospace;margin:2px 4px 2px 0}
+.links a{display:block;color:var(--teal);text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line)}
+.links a small{display:block;color:var(--dim);font-weight:400}
+.sum{list-style:none;padding:0;margin:8px 0 0}
+.sum li{padding:8px 0 8px 28px;position:relative}
+.sum li::before{content:"→";position:absolute;left:0;color:var(--teal);font-weight:700}
+footer{max-width:900px;margin:0 auto;padding:0 20px 40px;color:var(--dim);font-size:.88rem}
+</style></head>
+<body>
+<div class="head"><div class="wrap">
+<button class="theme" id="theme">Mode sombre</button>
+<a class="back" href="../">← Le parcours du Jour 2</a>
+<p class="eyebrow">Cours d'introduction · Matin</p>
+<h1>Adresses, ports et réseaux</h1>
+<a href="diapositives/" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 20px;border-radius:999px;background:#22D3EE;color:#08111f;text-decoration:none;font:700 .95rem/1 'Inter',sans-serif">▶ Mode diapositives</a>
+</div></div>
+<div class="wrap">
+
+<section>
+<p class="lead">Avant d'attaquer ou de défendre une maison connectée, il faut comprendre comment les machines se parlent.</p>
+<p class="lead">Trois idées suffisent&#160;: l'<b class="t">adresse</b> (où est la machine), le <b class="t">port</b> (quelle porte on frappe), et le <b class="t">réseau</b> (qui peut lui parler).</p>
+<p class="dim">On s'appuiera à chaque fois sur votre installation&#160;: le Raspberry et ses six maisons Home Assistant.</p>
+</section>
+
+<section>
+<p class="k">1 · L'adresse IP</p>
+<h2>Chaque machine a une adresse</h2>
+<p>IP veut dire <b class="t">Internet Protocol</b>. Une adresse IP, c'est simplement l'adresse d'une machine sur un réseau&#160;: elle permet de la retrouver parmi toutes les autres.</p>
+<p>Comme une adresse postale, elle se lit en deux parties&#160;: une partie qui désigne le <b class="t">quartier</b> (le réseau) et une partie qui désigne la <b class="t">maison</b> (la machine).</p>
+<p>Il existe deux formats&#160;:</p>
+<p><span class="pill">IPv4</span> quatre nombres séparés par des points, par exemple <span class="mono">192.168.1.98</span>. C'est le format le plus courant.</p>
+<p><span class="pill">IPv6</span> beaucoup plus long, pour qu'il n'y ait jamais à manquer d'adresses&#160;: <span class="mono">2a01:e0a:10b4:…</span></p>
+<div class="chez"><b>Chez vous&#160;:</b> votre Raspberry répond à l'adresse IPv4 <span class="mono">192.168.1.98</span>. Vous l'avez aussi vu apparaître en IPv6 (le long <span class="mono">2a01:…</span>)&#160;: c'est la même machine, joignable par deux formats d'adresse.</div>
+<p class="note"><span class="mono">rasp.local</span> n'est pas une adresse&#160;: c'est un <b>nom</b>, plus facile à retenir, que le réseau traduit en adresse IP. Mais un même nom peut se traduire en IPv4 <i>ou</i> en IPv6 selon les cas, c'est pour ça qu'en cours on préfère taper l'adresse IPv4 directement.</p>
+</section>
+
+<section>
+<p class="k">2 · Le port</p>
+<h2>Une adresse, mais beaucoup de portes</h2>
+<p>Une machine n'a qu'une adresse, mais elle rend souvent plusieurs services en même temps&#160;: un site web, une messagerie, un accès à distance…</p>
+<p>Le <b class="t">port</b> est un numéro qui dit à quelle application s'adresse une connexion. C'est la porte, derrière l'adresse.</p>
+<svg viewBox="0 0 640 120" role="img" aria-label="Schéma : adresse deux-points port">
+<rect x="40" y="35" width="300" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="190" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" fill="currentColor">192.168.1.98</text>
+<text x="352" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="30" fill="currentColor">:</text>
+<rect x="368" y="35" width="120" height="56" rx="12" fill="none" stroke="#0E7490" stroke-width="2"/>
+<text x="428" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" fill="#0E7490">8123</text>
+<text x="190" y="24" text-anchor="middle" font-size="13" fill="currentColor" opacity=".6">LA MACHINE · adresse IP</text>
+<text x="428" y="24" text-anchor="middle" font-size="13" fill="#0E7490">LA PORTE · port</text>
+</svg>
+<p class="cap">On frappe à une porte précise d'une machine précise.</p>
+<p>Il y a 65&#160;536 ports possibles. Quelques-uns sont connus&#160;:</p>
+<p><span class="pill">22 · SSH</span> <span class="pill">80 · web (HTTP)</span> <span class="pill">443 · web sécurisé (HTTPS)</span> <span class="pill">8123 · Home Assistant</span></p>
+<div class="chez"><b>Chez vous&#160;:</b> la session formateur écoute sur le port <span class="mono">8123</span>, et les cinq maisons sur <span class="mono">8124</span> à <span class="mono">8128</span>. Six services, six portes, sur la même machine.</div>
+<p class="note">Un port <b>ouvert</b>, c'est une porte où quelqu'un peut frapper. C'est pratique… et c'est aussi une cible. Moins on ouvre de portes, moins on offre de prises à un attaquant. C'est tout l'intérêt de l'atelier «&#160;scan de ports&#160;».</p>
+</section>
+
+<section>
+<p class="k">3 · Le réseau local</p>
+<h2>La salle est un réseau privé</h2>
+<p>Un <b class="t">réseau local</b> (en anglais LAN), c'est l'ensemble des machines reliées au même point&#160;: chez vous la box, en salle de formation le même réseau Wi-Fi ou le même switch.</p>
+<p>À l'intérieur, chaque machine reçoit une adresse <b class="t">privée</b>, et toutes peuvent se parler directement.</p>
+<p>Les adresses privées se reconnaissent&#160;: elles commencent par <span class="mono">192.168.</span>, <span class="mono">10.</span>, ou <span class="mono">172.16</span> à <span class="mono">172.31</span>. Elles n'existent qu'à l'intérieur du réseau&#160;: on ne peut pas les joindre depuis Internet.</p>
+<div class="chez"><b>Chez vous&#160;:</b> le Raspberry (<span class="mono">192.168.1.98</span>) et les postes des stagiaires sont tous sur le même réseau local. Ils se parlent directement&#160;: c'est pour ça qu'un stagiaire peut se connecter à la maison d'un autre. Un intrus «&#160;déjà dans le Wi-Fi&#160;», c'est exactement cette situation.</div>
+</section>
+
+<section>
+<p class="k">4 · Privé, public, externe</p>
+<h2>Deux adresses : une dedans, une dehors</h2>
+<p>La box a, elle, une adresse <b class="t">publique</b>&#160;: celle que lui donne le fournisseur d'accès, visible depuis Internet. C'est aussi ce qu'on appelle l'adresse <b class="t">externe</b>, les deux mots veulent dire la même chose.</p>
+<p>La box fait le lien entre les deux mondes&#160;: elle traduit les adresses privées de la maison en une seule adresse publique vers Internet. Ce mécanisme s'appelle le <b class="t">NAT</b>.</p>
+<svg viewBox="0 0 640 220" role="img" aria-label="Schéma : Internet, box, appareils privés">
+<text x="90" y="40" text-anchor="middle" font-size="14" fill="currentColor" opacity=".7">INTERNET</text>
+<ellipse cx="90" cy="110" rx="60" ry="42" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="90" y="106" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">le monde</text>
+<text x="90" y="124" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">entier</text>
+<line x1="150" y1="110" x2="250" y2="110" stroke="currentColor" stroke-width="2"/>
+<text x="200" y="100" text-anchor="middle" font-size="11" fill="#0E7490">IP publique</text>
+<rect x="250" y="80" width="120" height="60" rx="12" fill="none" stroke="#0E7490" stroke-width="2"/>
+<text x="310" y="106" text-anchor="middle" font-size="15" fill="#0E7490">LA BOX</text>
+<text x="310" y="124" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">NAT</text>
+<line x1="370" y1="110" x2="430" y2="60" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370" y1="110" x2="430" y2="110" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370" y1="110" x2="430" y2="160" stroke="currentColor" stroke-width="1.5"/>
+<rect x="430" y="44" width="180" height="32" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="520" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="currentColor">192.168.1.98 · rasp</text>
+<rect x="430" y="94" width="180" height="32" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="520" y="115" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="currentColor">192.168.1.86 · poste</text>
+<rect x="430" y="144" width="180" height="32" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="520" y="165" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="currentColor">192.168.1.xx · poste</text>
+<text x="520" y="200" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">le réseau local · adresses privées</text>
+</svg>
+<p class="cap">Dehors, une seule adresse publique. Dedans, des adresses privées invisibles d'Internet.</p>
+<p class="note">Par défaut, c'est à sens unique&#160;: de l'intérieur on sort vers Internet, mais de l'extérieur on ne peut pas entrer directement vers un appareil de la maison. C'est une protection naturelle, tant qu'on ne perce pas un trou dedans.</p>
+</section>
+
+<section>
+<p class="k">5 · Entrer depuis l'extérieur</p>
+<h2>Deux façons d'atteindre la maison de loin : une risquée, une sûre</h2>
+<p>Un client veut piloter sa maison en vacances. Comment le laisser entrer depuis Internet&#160;? Deux méthodes, très différentes pour la sécurité.</p>
+<svg viewBox="0 0 640 210" role="img" aria-label="Schéma : port ouvert contre VPN">
+<rect x="40" y="20" width="560" height="80" rx="12" fill="none" stroke="var(--red,#DC2626)" stroke-width="2"/>
+<text x="60" y="44" font-size="13" fill="#DC2626">① LE PORT OUVERT, risqué</text>
+<circle cx="120" cy="72" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="120" y="98" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">Internet</text>
+<line x1="135" y1="72" x2="300" y2="72" stroke="#DC2626" stroke-width="2"/>
+<rect x="300" y="52" width="150" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="375" y="77" text-anchor="middle" font-size="13" fill="currentColor">caméra / passerelle</text>
+<text x="300" y="44" font-size="11" fill="#DC2626">porte percée dans le mur</text>
+<rect x="40" y="118" width="560" height="80" rx="12" fill="none" stroke="var(--green,#047857)" stroke-width="2"/>
+<text x="60" y="142" font-size="13" fill="#047857">② LE VPN, sûr</text>
+<circle cx="120" cy="170" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="120" y="196" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">vous, dehors</text>
+<rect x="135" y="162" width="200" height="16" rx="8" fill="none" stroke="#047857" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="235" y="158" text-anchor="middle" font-size="11" fill="#047857">tunnel chiffré</text>
+<rect x="360" y="150" width="190" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="455" y="175" text-anchor="middle" font-size="13" fill="currentColor">on entre dans la maison</text>
+</svg>
+<p><b class="t">① Ouvrir un port</b> (la redirection de port). On perce une porte dans le mur de la box pour qu'un appareil soit joignable depuis Internet. Simple… mais cette porte est ouverte pour <b>tout le monde</b>, y compris les robots qui scannent Internet en permanence. C'est la porte d'entrée des caméras piratées de 2016 et de l'immeuble KNX de 2021.</p>
+<p><b class="t">② Passer par un VPN</b>. Un VPN (réseau privé virtuel) crée un <b class="t">tunnel chiffré</b> entre l'appareil de la personne et la maison. On entre d'abord dans le réseau, avec un compte et une clé&#160;; ensuite seulement on accède aux équipements. Rien n'est exposé directement sur Internet, et ce qui circule dans le tunnel est illisible pour un curieux.</p>
+<p class="note">La règle du métier&#160;: on n'ouvre pas de port vers une caméra, une alarme ou une passerelle. L'accès à distance passe par un VPN, ou par le service officiel du fabricant avec double authentification.</p>
+</section>
+
+<section>
+<p class="k">En un coup d'œil</p>
+<h2>Le tableau à retenir</h2>
+<table>
+<tr><th>Terme</th><th>En clair</th><th>Exemple chez vous</th></tr>
+<tr><td><b>Réseau local (LAN)</b></td><td>Les machines reliées au même point, qui se parlent directement.</td><td>La salle&#160;: Raspberry + postes.</td></tr>
+<tr><td><b>Adresse privée</b></td><td>Adresse interne, invisible depuis Internet.</td><td class="mono">192.168.1.98</td></tr>
+<tr><td><b>Adresse publique / externe</b></td><td>L'adresse de la box vue d'Internet, donnée par le fournisseur.</td><td>Une seule, pour toute la maison.</td></tr>
+<tr><td><b>Port</b></td><td>Le numéro de la porte d'un service sur une machine.</td><td class="mono">8123 → 8128</td></tr>
+<tr><td><b>Redirection de port</b></td><td>Percer une porte vers l'intérieur&#160;: joignable d'Internet, donc exposé.</td><td>À éviter pour la domotique.</td></tr>
+<tr><td><b>VPN / tunnel</b></td><td>Un passage privé et chiffré pour entrer dans le réseau de loin, sans rien exposer.</td><td>La bonne façon d'accéder à distance.</td></tr>
+</table>
+</section>
+
+<section>
+<p class="k">Ce qu'il faut retenir</p>
+<ul class="sum">
+<li>Une <b class="t">adresse IP</b> dit <i>où</i> est une machine&#160;; un <b class="t">port</b> dit <i>quelle porte</i> frapper.</li>
+<li>Les adresses <b class="t">privées</b> (192.168…) vivent dans le réseau local&#160;; l'adresse <b class="t">publique</b> est celle de la box vers Internet.</li>
+<li>Par défaut, on ne peut pas entrer d'Internet&#160;: ouvrir un port perce ce mur, et expose l'appareil à tout le monde.</li>
+<li>Pour entrer de loin sans risque, on passe par un <b class="t">VPN</b>&#160;: un tunnel privé et chiffré.</li>
+<li>Chaque port ouvert est une porte de plus à défendre&#160;: on n'ouvre que le strict nécessaire.</li>
+</ul>
+</section>
+
+<section>
+<p class="k">Pour aller plus loin</p>
+<div class="links">
+<a href="https://www.dlink.com/fr/fr/support/faq/knowledge/qu-est-ce-qu-une-adresse-ip" target="_blank" rel="noopener">Qu'est-ce qu'une adresse IP&#160;? (D-Link)<small>Une explication simple, pour débuter.</small></a>
+<a href="https://www.avast.com/fr-fr/c-ip-address-public-vs-private" target="_blank" rel="noopener">Adresses IP publiques et privées (Avast)<small>La différence dedans / dehors.</small></a>
+<a href="https://nordvpn.com/fr/blog/tunnel-vpn/" target="_blank" rel="noopener">Qu'est-ce qu'un tunnel VPN&#160;?<small>Le tunnel chiffré, expliqué pas à pas.</small></a>
+</div>
+</section>
+
+</div>
+<footer>Cours d'introduction, Cybersécurité TEBCC, Jour 2. Schémas et exemples adaptés à l'installation de la formation.</footer>
+<script>
+(()=>{const b=document.getElementById('theme'),r=document.documentElement;
+const set=t=>{r.dataset.theme=t;try{localStorage.setItem('tebcc-theme',t)}catch(e){}; b.textContent=t==='dark'?'Mode clair':'Mode sombre';};
+set(r.dataset.theme==='dark'?'dark':'light');
+b.addEventListener('click',()=>set(r.dataset.theme==='dark'?'light':'dark'));})();
+</script>
+</body></html>

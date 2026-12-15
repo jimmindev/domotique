@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voir une attaque de mot de passe en direct · Jour 2</title>
+<style>
+:root{--bg:#0B1420;--card:#111F30;--line:#1E3147;--txt:#E6EEF6;--dim:#90A4B8;--teal:#22D3EE;--green:#34D399;--amber:#FBBF24;--red:#F87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.6 "Inter",system-ui,Segoe UI,Roboto,sans-serif;padding:40px 20px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font:700 2rem/1.2 "Space Grotesk",system-ui,sans-serif;margin:0 0 6px}
+.eyebrow{color:var(--teal);font:600 .8rem/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+.lead{color:var(--dim);margin:0 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin:0 0 22px}
+.k{font:600 .75rem/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+input[type=text]{width:100%;padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:#0A1420;color:var(--txt);font:600 1.25rem/1 "JetBrains Mono",monospace;letter-spacing:.02em}
+input[type=text]:focus{outline:none;border-color:var(--teal)}
+textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#0A1420;color:var(--txt);font:500 .95rem/1.5 "JetBrains Mono",monospace;resize:vertical}
+textarea:focus{outline:none;border-color:var(--teal)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 0}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.stat{background:#0A1420;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.stat .k{margin:0 0 8px}
+.stat .v{font:700 1.5rem/1.1 "Space Grotesk",sans-serif}
+.stat .s{color:var(--dim);font-size:.9rem;margin-top:6px}
+.bar{height:10px;border-radius:999px;background:#0A1420;overflow:hidden;margin:16px 0 0;border:1px solid var(--line)}
+.bar>div{height:100%;width:0;transition:width .3s,background .3s}
+footer{color:var(--dim);font-size:.9rem;margin-top:10px}
+b.teal{color:var(--teal)}
+.simbtn{padding:12px 18px;border-radius:10px;border:0;background:var(--teal);color:#042029;font:700 .95rem/1 "Inter",sans-serif;cursor:pointer}
+.simbtn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.simbtn.on{outline:2px solid var(--teal);outline-offset:2px}
+.simbtn:disabled{opacity:.4;cursor:default}
+.lenb{min-width:46px;text-align:center}
+.lenb.on{background:var(--teal);color:#042029;border-color:var(--teal)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 14px}
+.seg button{padding:11px 18px;border:0;background:transparent;color:var(--dim);font:700 .95rem/1 "Inter",sans-serif;cursor:pointer}
+.seg button.on{background:var(--teal);color:#042029}
+.target-box{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#0A1420;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+.target-val{font:700 2rem/1 "JetBrains Mono",monospace;letter-spacing:.18em;margin:6px 0 0;color:#fff;word-break:break-all}
+.sim-screen{background:#06101C;border:1px solid var(--line);border-radius:12px;padding:22px;margin:14px 0}
+.sim-mode{font:600 .75rem/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+.sim-guess{font:700 3rem/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-align:center;color:var(--teal);margin:8px 0 18px;min-height:3rem;word-break:break-all}
+.sim-guess.found{color:var(--green)}
+.sim-result{margin:16px 0 0;font-size:1.02rem;min-height:1.4rem}
+.sim-result.ok{color:var(--green)}.sim-result.ko{color:var(--amber)}
+.hint{font-size:.9rem;color:var(--amber);margin:8px 0 0;min-height:1rem}
+</style></head>
+<body><div class="wrap">
+<p class="eyebrow">Jour 2 · Outil pédagogique</p>
+<h1>Voir une attaque de mot de passe en direct</h1>
+<p class="lead">Choisissez vous-même la cible (un code chiffré ou un mot) et regardez l'ordinateur essayer les combinaisons une par une, sous vos yeux. Vous pouvez aussi modifier la liste du dictionnaire. L'outil ne contacte rien&#160;: tout tourne dans votre navigateur, rien n'est enregistré ni envoyé.</p>
+
+<div class="card">
+<p class="k">1 · La cible à deviner</p>
+<div class="seg" id="mode">
+<button data-m="pin" class="on">Un code chiffré</button>
+<button data-m="word">Un mot</button>
+</div>
+<div class="row" id="lenrow" style="margin:0 0 14px"><span class="k" style="margin:0">Longueur</span>
+<button class="simbtn ghost lenb on" data-len="4">4</button>
+<button class="simbtn ghost lenb" data-len="5">5</button>
+<button class="simbtn ghost lenb" data-len="6">6</button>
+<button class="simbtn ghost lenb" data-len="7">7</button>
+<button class="simbtn ghost lenb" data-len="8">8</button>
+<span class="k" style="margin:0 0 0 4px">chiffres</span>
+</div>
+<input type="text" id="target" autocomplete="off" spellcheck="false" inputmode="numeric" maxlength="8" placeholder="Tapez un code à 4 chiffres, ex. 7382">
+<div class="row">
+<button class="simbtn ghost" id="rand">Cible au hasard</button>
+<button class="simbtn ghost" id="mask">Masquer</button>
+</div>
+<div class="target-box" id="tbox" hidden>
+<div><p class="k" style="margin:0">Cible choisie</p><p class="target-val" id="tval">· · · ·</p></div>
+<p class="s" id="ttype" style="color:var(--dim);margin:0"></p>
+</div>
+<p class="hint" id="thint"></p>
+</div>
+
+<div class="card">
+<p class="k">2 · La liste du dictionnaire</p>
+<p style="margin:0 0 12px;color:var(--dim)">L'attaque par dictionnaire essaie ces mots, dans l'ordre, du premier au dernier. Ajoutez, retirez ou remplacez des mots pour voir l'effet. <span id="count"></span></p>
+<textarea id="dict" spellcheck="false" autocomplete="off"></textarea>
+<div class="row"><button class="simbtn ghost" id="resetdict">Réinitialiser la liste</button></div>
+</div>
+
+<div class="card">
+<p class="k">3 · L'attaque</p>
+<div class="row" style="margin:0 0 6px"><span class="k" style="margin:0">Vitesse</span>
+<button class="simbtn ghost" data-sp="slow">Lent</button>
+<button class="simbtn ghost on" data-sp="fast">Rapide</button>
+<button class="simbtn ghost" data-sp="turbo">Turbo</button>
+</div>
+<div class="sim-screen">
+<p class="sim-mode" id="simmode">Lancez une attaque</p>
+<p class="sim-guess" id="guess">····</p>
+<div class="bar"><div id="simbar"></div></div>
+<div class="grid">
+<div class="stat"><p class="k">Essais</p><p class="v" id="tries">0</p></div>
+<div class="stat"><p class="k">Espace à couvrir</p><p class="v" id="space">·</p></div>
+<div class="stat"><p class="k">Temps de l'animation</p><p class="v" id="simtime">0,0 s</p></div>
+<div class="stat"><p class="k">Pour un vrai ordinateur</p><p class="v" id="realtime">·</p><p class="s">~10 milliards d'essais / seconde</p></div>
+</div>
+<p class="sim-result" id="simresult"></p>
+</div>
+<div class="row"><button class="simbtn" id="brute">Force brute</button><button class="simbtn" id="dictatk">Attaque dictionnaire</button><button class="simbtn ghost" id="stop" disabled>Arrêter</button></div>
+</div>
+
+<div class="card">
+<p class="k" style="margin:0 0 12px">Ce que ça apprend</p>
+<p style="margin:0 0 10px">Une <b class="teal">attaque par force brute</b> essaie toutes les combinaisons possibles. Un code à 4 chiffres n'en a que 10&#160;000&#160;; à 8 chiffres, 100 millions, ça paraît énorme, mais un ordinateur les épuise quand même en une fraction de seconde. Allonger un code <b class="teal">chiffré</b> ne suffit pas&#160;: ce sont les lettres et les symboles qui font vraiment exploser le nombre de combinaisons.</p>
+<p style="margin:0 0 10px">Une <b class="teal">attaque par dictionnaire</b> ne perd pas de temps&#160;: elle teste d'abord les mots déjà connus, des listes de millions de fuites réelles. Si votre mot de passe est dans la liste, il tombe tout de suite, quelle que soit sa longueur. S'il n'y est pas, l'attaque échoue&#160;: c'est pour ça qu'un mot de passe doit être <b class="teal">imprévisible</b>, pas seulement long.</p>
+<p style="margin:0">Les trois défenses, vous les avez dans le TP&#160;: un mot de passe long et imprévisible (beaucoup de combinaisons), le <b class="teal">blocage automatique</b> après quelques essais (l'attaque en ligne s'arrête), et la <b class="teal">double authentification</b> (le mot de passe seul ne suffit plus).</p>
+</div>
+<footer>Les durées sont des ordres de grandeur, calculés localement. Rien n'est enregistré ni envoyé. Outil de sensibilisation, Cybersécurité TEBCC, Jour 2.</footer>
+</div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const DEFAULT_DICT=["azerty","azerty123","123456","motdepasse","password","soleil","bonjour","chouchou","doudou","loulou","marseille","qwerty","admin","iloveyou","naruto","pokemon","dragon","welcome","letmein","football","liverpool","nicolas","camille","lucas","emma","chloe","jules","lea","manon","louis","julie","karim","leo","sophie","thomas","nadia","yanis","ahmed","paulo","marc","claire","hugo","linh","rosa","sandra","manu","tony","enzo","maison","amour","chat","chien","fleur","orange","pomme","banane","cerise","voiture","jardin","bateau","avion","montagne","riviere","foret","hiver","printemps","automne","lumiere","etoile","nuage","pluie","neige","ocean","plage","musique","guitare","piano","cinema","pizza","chocolat","fraise","citron","tigre","lion","panda","dauphin","renard","loup","aigle","souris","clavier","ecran","fenetre","porte","table","chaise","livre","stylo","cahier","ecole","travail","vacances","dimanche","janvier","octobre","paris","lyon","bordeaux","nantes","toulouse","rennes","batman","superman","mickey","nemo","simba","chaton","minou"];
+const SPEEDS={slow:{bb:8,db:1,delay:60},fast:{bb:70,db:4,delay:20},turbo:{bb:600,db:25,delay:6}};
+let mode="pin", pinLen=4, masked=false, running=false, timer=null, speed=SPEEDS.fast;
+const norm=s=>s.trim().toLowerCase();
+const getList=()=>$("#dict").value.split("\n").map(w=>w.trim()).filter(Boolean);
+const setGuess=(t,f)=>{const g=$("#guess");g.textContent=t;g.classList.toggle("found",!!f);};
+const dots=n=>Array(n).fill("·").join(" ");
+
+$("#dict").value=DEFAULT_DICT.join("\n");
+function refreshCount(){$("#count").textContent="("+getList().length+" mots)";}
+$("#dict").addEventListener("input",refreshCount);
+$("#resetdict").addEventListener("click",()=>{$("#dict").value=DEFAULT_DICT.join("\n");refreshCount();});
+refreshCount();
+
+function bruteLabel(){$("#brute").textContent="Force brute ("+("0".repeat(pinLen))+" → "+("9".repeat(pinLen))+")";}
+bruteLabel();
+
+document.querySelectorAll("#mode button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#mode button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");mode=b.dataset.m;
+  const inp=$("#target");inp.value="";
+  $("#lenrow").style.display = mode==="pin" ? "flex" : "none";
+  if(mode==="pin"){inp.inputMode="numeric";inp.maxLength=8;inp.placeholder="Tapez un code à "+pinLen+" chiffres";}
+  else{inp.inputMode="text";inp.maxLength=40;inp.placeholder="Tapez un mot, ex. soleil";}
+  updateTarget();
+}));
+
+document.querySelectorAll(".lenb").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".lenb").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");pinLen=+b.dataset.len;
+  const inp=$("#target");inp.value=inp.value.replace(/\D/g,"").slice(0,pinLen);
+  inp.placeholder="Tapez un code à "+pinLen+" chiffres";
+  bruteLabel();updateTarget();
+}));
+
+document.querySelectorAll("[data-sp]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-sp]").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");speed=SPEEDS[b.dataset.sp];
+}));
+
+function target(){return $("#target").value.trim();}
+function updateTarget(){
+  stopLoop();reset();
+  const t=target(),box=$("#tbox"),hint=$("#thint");
+  hint.textContent="";
+  if(!t){box.hidden=true;return;}
+  box.hidden=false;
+  $("#ttype").textContent=mode==="pin"?("Code à "+pinLen+" chiffres"):"Mot";
+  renderTargetVal();
+  if(mode==="pin"&&!(new RegExp("^\\d{"+pinLen+"}$")).test(t))hint.textContent="⚠️ La force brute cherche un code de "+pinLen+" chiffres. Tapez exactement "+pinLen+" chiffres (ou changez la longueur).";
+  if(mode==="word"&&!getList().map(norm).includes(norm(t)))hint.textContent="ℹ️ Ce mot n'est pas dans la liste du dictionnaire : l'attaque ne le trouvera pas. Ajoutez-le à la liste pour voir l'attaque réussir.";
+}
+function renderTargetVal(){
+  const t=target();
+  $("#tval").textContent = masked ? dots(mode==="pin"?pinLen:5) : (t||"·");
+}
+$("#target").addEventListener("input",e=>{
+  if(mode==="pin")e.target.value=e.target.value.replace(/\D/g,"").slice(0,pinLen);
+  updateTarget();
+});
+$("#rand").addEventListener("click",()=>{
+  if(mode==="pin"){const max=Math.pow(10,pinLen);$("#target").value=String(Math.floor(Math.random()*max)).padStart(pinLen,"0");}
+  else{const l=getList();$("#target").value=l.length?l[Math.floor(Math.random()*l.length)]:"soleil";}
+  masked=false;$("#mask").textContent="Masquer";updateTarget();
+});
+$("#mask").addEventListener("click",()=>{
+  masked=!masked;$("#mask").textContent=masked?"Révéler":"Masquer";renderTargetVal();
+});
+
+function stopLoop(){running=false;if(timer){clearTimeout(timer);timer=null;}$("#stop").disabled=true;$("#brute").disabled=false;$("#dictatk").disabled=false;}
+function reset(){$("#tries").textContent="0";$("#space").textContent="·";$("#simtime").textContent="0,0 s";$("#realtime").textContent="·";$("#simbar").style.width="0";$("#simresult").textContent="";$("#simresult").className="sim-result";setGuess("····",false);$("#simmode").textContent="Lancez une attaque";}
+function finish(found,covered,kind){
+  stopLoop();const r=$("#simresult");
+  if(found){
+    setGuess(target(),true);$("#realtime").textContent="instantané";r.className="sim-result ok";
+    r.innerHTML="✅ <b>Trouvé : "+target()+"</b>, après "+covered.toLocaleString("fr-FR")+" essai"+(covered>1?"s":"")+". Un vrai ordinateur l'aurait fait en un clin d'œil.";
+  }else{
+    r.className="sim-result ko";
+    r.innerHTML = kind==="brute"
+      ? "⛔ Tous les codes à "+pinLen+" chiffres essayés, rien trouvé : la cible <b>n'est pas un code à "+pinLen+" chiffres</b>."
+      : "⛔ Toute la liste essayée, rien trouvé : la cible <b>n'est pas dans le dictionnaire</b>. Un mot imprévisible résiste.";
+  }
+}
+function run(kind){
+  const t=target();
+  if(!t){$("#thint").textContent="⚠️ Choisissez d'abord une cible (tapez-la ou prenez-en une au hasard).";return;}
+  stopLoop();running=true;
+  $("#stop").disabled=false;$("#brute").disabled=true;$("#dictatk").disabled=true;
+  $("#simresult").textContent="";$("#simresult").className="sim-result";setGuess("····",false);$("#realtime").textContent="·";
+  const list=getList();
+  const total=kind==="brute"?Math.pow(10,pinLen):list.length;
+  const base=kind==="brute"?speed.bb:speed.db;
+  const batch=kind==="brute"?Math.max(base,Math.round(base*total/10000)):base;
+  const validPin=(new RegExp("^\\d{"+pinLen+"}$")).test(t);
+  const goalNum=kind==="brute"?(validPin?Number(t):-1):null;
+  const goal=kind==="brute"?null:norm(t);
+  $("#space").textContent=total.toLocaleString("fr-FR")+(kind==="brute"?" codes":" mots");
+  $("#simmode").textContent=kind==="brute"?"Force brute : "+("0".repeat(pinLen))+", "+("0".repeat(pinLen-1))+"1, "+("0".repeat(pinLen-1))+"2 …":"Dictionnaire : mot après mot";
+  const t0=performance.now();let i=0;
+  function step(){
+    if(!running)return;
+    let found=false;
+    for(let n=0;n<batch&&i<total;n++,i++){
+      if(kind==="brute"){if(i===goalNum){found=true;i++;break;}}
+      else{if(norm(list[i])===goal){found=true;i++;break;}}
+    }
+    const shown=Math.min(i,total-1<0?0:total-1);
+    setGuess(kind==="brute"?String(shown).padStart(pinLen,"0"):(list[shown]||"····"),false);
+    $("#tries").textContent=i.toLocaleString("fr-FR");
+    $("#simbar").style.width=(total?i/total*100:0)+"%";
+    $("#simtime").textContent=((performance.now()-t0)/1000).toFixed(1).replace(".",",")+" s";
+    if(found){finish(true,i,kind);return;}
+    if(i>=total){finish(false,i,kind);return;}
+    timer=setTimeout(step,speed.delay);
+  }
+  if(total===0){finish(false,0,kind);return;}
+  step();
+}
+$("#brute").addEventListener("click",()=>run("brute"));
+$("#dictatk").addEventListener("click",()=>run("dict"));
+$("#stop").addEventListener("click",()=>{stopLoop();$("#simresult").className="sim-result ko";$("#simresult").textContent="Arrêté.";});
+})();
+</script>
+</body></html>

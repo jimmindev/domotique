@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan de ports : voir les portes du Raspberry · Jour 2</title>
+<style>
+:root{--bg:#0B1420;--card:#111F30;--line:#1E3147;--txt:#E6EEF6;--dim:#90A4B8;--teal:#22D3EE;--green:#34D399;--amber:#FBBF24;--red:#F87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.6 "Inter",system-ui,Segoe UI,Roboto,sans-serif;padding:40px 20px}
+.wrap{max-width:960px;margin:0 auto}
+a.back{color:var(--teal);text-decoration:none;font:600 .9rem/1 "Inter",sans-serif}
+h1{font:700 2rem/1.2 "Space Grotesk",system-ui,sans-serif;margin:14px 0 6px}
+.eyebrow{color:var(--teal);font:600 .8rem/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;margin:18px 0 0}
+.lead{color:var(--dim);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin:0 0 20px}
+.k{font:600 .75rem/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+h2{font:700 1.3rem/1.2 "Space Grotesk",sans-serif;margin:0 0 12px}
+pre{white-space:pre-wrap;background:#06101C;border:1px solid var(--line);color:#CFE6F2;padding:16px 18px;border-radius:10px;font:500 .92rem/1.6 "JetBrains Mono",monospace;overflow:auto}
+.port{display:grid;grid-template-columns:120px 1fr;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.port:last-child{border-bottom:0}
+.port b{font-family:"JetBrains Mono",monospace;color:var(--teal)}
+.port .d{color:var(--dim)}
+.tag{display:inline-block;font:600 .72rem/1 "JetBrains Mono",monospace;padding:4px 8px;border-radius:999px;margin-left:8px}
+.ok{background:rgba(52,211,153,.14);color:var(--green)}.ko{background:rgba(248,113,113,.14);color:var(--red)}
+b.teal{color:var(--teal)}
+code{font:600 .92em "JetBrains Mono",monospace;background:#06101C;padding:2px 7px;border-radius:6px;color:var(--teal)}
+.warn{border-left:3px solid var(--amber);padding:4px 0 4px 16px;color:var(--dim)}
+footer{color:var(--dim);font-size:.9rem;margin-top:6px}
+</style></head>
+<body><div class="wrap">
+<a class="back" href="../../">← Le parcours du Jour 2</a>
+<p class="eyebrow">Atelier · Reconnaissance</p>
+<h1>Le scan de ports : voir les portes de la maison</h1>
+<p class="lead">Avant d'attaquer, un intrus regarde ce qui est joignable. Un «&#160;scan de ports&#160;» liste les portes ouvertes d'une machine. On le fait ici sur votre propre Raspberry, pour comprendre sa surface d'attaque, et la réduire.</p>
+
+<div class="card">
+<p class="k" style="margin-top:0">D'abord, la règle</p>
+<p>Scanner une machine qui ne vous appartient pas, sans autorisation écrite, est <b class="teal">illégal</b> (article 323-1 du Code pénal). Ici, on scanne <b class="teal">le Raspberry de la formation</b>, votre matériel, en salle. Nulle part ailleurs.</p>
+</div>
+
+<div class="card">
+<p class="k" style="margin-top:0">C'est quoi un port&#160;?</p>
+<p>Une machine a une seule adresse IP, mais des milliers de «&#160;portes&#160;» numérotées, les ports. Chaque service écoute derrière la sienne&#160;: le web sur 80 ou 443, Home Assistant sur 8123, SSH (l'accès à distance en ligne de commande) sur 22. Un port <b>ouvert</b>, c'est une porte où quelqu'un peut frapper.</p>
+</div>
+
+<div class="card">
+<h2>Installer nmap</h2>
+<p>nmap s'installe sur le <b class="teal">poste qui lance le scan</b> (celui du formateur), pas sur le Raspberry. Une seule machine suffit pour toute la salle. Choisissez votre système&#160;:</p>
+
+<p class="k" style="margin:18px 0 8px">Windows</p>
+<p style="margin:0 0 8px">Le plus simple&#160;: télécharger l'installateur officiel sur <b class="teal">nmap.org/download.html</b> (le fichier <b>nmap-setup.exe</b>), le lancer, et <b>laisser cochée</b> l'option <b>Npcap</b> proposée pendant l'installation, c'est elle qui permet le scan.</p>
+<p style="margin:0 0 8px">Ou, en une ligne, si vous avez le gestionnaire de paquets Windows&#160;:</p>
+<pre>winget install Insecure.Nmap</pre>
+
+<p class="k" style="margin:18px 0 8px">macOS</p>
+<p style="margin:0 0 8px">Avec Homebrew (brew.sh)&#160;:</p>
+<pre>brew install nmap</pre>
+
+<p class="k" style="margin:18px 0 8px">Linux (Debian, Ubuntu, Raspberry Pi OS…)</p>
+<pre>sudo apt update
+sudo apt install nmap</pre>
+
+<p style="margin:14px 0 0">Pour vérifier que c'est bon, cette commande doit afficher un numéro de version&#160;:</p>
+<pre>nmap --version</pre>
+<p class="warn" style="margin-top:14px">Sous Windows, ouvrez ensuite <b>l'Invite de commandes</b> ou <b>PowerShell</b> pour taper les commandes nmap. Si <code>nmap</code> n'est pas reconnu juste après l'installation, fermez puis rouvrez la fenêtre.</p>
+</div>
+
+<div class="card">
+<h2>L'atelier</h2>
+<p>Le formateur (ou un binôme) lance un scan du Raspberry depuis un poste de la salle. L'outil s'appelle <b class="teal">nmap</b>. L'adresse est celle que le formateur a écrite au tableau&#160;:</p>
+<pre>nmap -Pn 192.168.1.98</pre>
+<p>Résultat attendu, quelque chose comme&#160;:</p>
+<pre>PORT     STATE SERVICE
+22/tcp   open  ssh
+8123/tcp open  http
+8124/tcp open  http
+8125/tcp open  http
+8126/tcp open  http
+8127/tcp open  http
+8128/tcp open  http</pre>
+<p>Chaque ligne «&#160;open&#160;» est une porte joignable depuis le réseau.</p>
+</div>
+
+<div class="card">
+<p class="k" style="margin-top:0">Qu'est-ce qu'on voit, et faut-il s'en inquiéter&#160;?</p>
+<div class="port"><b>22 · SSH</b><div class="d">L'accès en ligne de commande au Raspberry. Pratique pour le formateur, mais c'est une porte très convoitée. <span class="tag ko">à protéger</span><br>Mot de passe solide, ou mieux une clé. Jamais exposé sur Internet.</div></div>
+<div class="port"><b>8123 · HA formateur</b><div class="d">La session du formateur. <span class="tag ok">normal ici</span></div></div>
+<div class="port"><b>8124 → 8128</b><div class="d">Les cinq maisons des stagiaires. <span class="tag ok">normal ici</span><br>Chacune est un Home Assistant complet&#160;: cinq fois plus de portes à défendre.</div></div>
+</div>
+
+<div class="card">
+<p class="k" style="margin-top:0">La leçon de défense</p>
+<p>Ce qui est joignable est attaquable. Sur une vraie installation&#160;:</p>
+<p class="warn">On n'expose sur Internet que ce qui doit l'être, et presque rien ne doit l'être. L'accès à distance passe par un VPN, pas par un port ouvert sur la box. C'est la porte d'entrée des caméras de 2016 et de l'immeuble KNX de 2021&#160;: des appareils joignables directement, que personne n'aurait dû pouvoir atteindre.</p>
+<p>Scanner sa propre installation, c'est le premier geste du technicien&#160;: on ne protège bien que les portes qu'on a vues.</p>
+</div>
+<footer>Atelier de sensibilisation, Cybersécurité TEBCC, Jour 2. nmap uniquement sur le matériel de la formation.</footer>
+</div>
+</body></html>

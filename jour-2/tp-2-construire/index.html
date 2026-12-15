@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temps 2 · Emménagez · Jour 2</title><meta name="description" content="Formation cybersécurité TEBCC, Jour 2 : comprendre les attaques.">
+<meta name="robots" content="index,follow">
+<script>try{var t=localStorage.getItem('tebcc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* VOICE: outil de travail clair pour adultes en formation, sans note
+   IDEA: le carnet de chantier numérique du technicien : on coche, on écrit, on argumente
+   PICTURE: les messages à analyser et le plan cliquable de la maison sont l'image
+   COLOUR and TYPE: charte du cours (bleu nuit, cyan, vert) ; Space Grotesk + Inter + JetBrains Mono
+   LAYOUT: bandeau sombre, une rangée d'onglets, une colonne de cartes */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef3f8,#08111f);--panel:light-dark(#fbfdff,#0d1b2e);--line:light-dark(#d5e1ec,#1d3a5c);
+--ink:light-dark(#0f1b2d,#e6f1fb);--soft:light-dark(#4a5b6e,#a9bdd2);--accent:light-dark(#0e7490,#22d3ee);
+--ok:light-dark(#047857,#34d399);--okbg:light-dark(#e3f6ee,#0f2f27);--ko:light-dark(#c2410c,#fb923c);--kobg:light-dark(#fdeee4,#33200f);
+--mid:light-dark(#b45309,#fbbf24);--midbg:light-dark(#fdf3dc,#33290f);--mail:light-dark(#ffffff,#101f33);--head:#08111f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+header{background:var(--head);color:#e6f1fb;padding:clamp(18px,2.4vw,30px) clamp(16px,3.5vw,56px) 0}
+.wrap{max-width:1760px;margin:0 auto}
+.tag{font:700 13px/1.3 'JetBrains Mono',monospace;color:#22d3ee}
+.back{margin:0 0 14px!important;font-size:14px}.back a{color:#22d3ee;text-decoration:none;font-weight:600}.back a:hover,.back a:focus-visible{text-decoration:underline}
+.tag.c{color:#fbbf24}
+h1{font:700 clamp(28px,4.6vw,40px)/1.05 'Space Grotesk',Arial,sans-serif;margin:8px 0 6px;text-wrap:balance}
+header p{margin:0;color:#a9bdd2;max-width:70ch}
+nav{display:flex;gap:6px;margin-top:20px;overflow-x:auto}
+nav a{flex:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px 12px 0 0;color:#a9bdd2;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a small{font:700 12px 'JetBrains Mono',monospace;color:#7f97b2}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav a[aria-current=page] small{color:var(--accent)}
+nav a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,.pin:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}
+main{padding:clamp(12px,1.6vw,24px) clamp(16px,3.5vw,56px) 48px}
+h2{font:700 clamp(22px,3.4vw,30px)/1.15 'Space Grotesk',Arial,sans-serif;margin:0 0 4px;text-wrap:balance}
+.when{font:700 13px 'JetBrains Mono',monospace;color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.6vw,24px);margin-top:16px}
+.cons ol{margin:8px 0 0;padding-left:22px}.cons li{margin:3px 0}
+.ctx{background:var(--head);color:#dbe6f1;border-color:var(--head)}.ctx b{color:#22d3ee}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.links a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:12px;color:var(--accent);font-weight:600;text-decoration:none;background:var(--bg)}
+.links a small{display:block;color:var(--soft);font-weight:400}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-top:14px;overflow:hidden;scroll-margin-top:16px}
+.ih{display:flex;justify-content:space-between;gap:10px;background:var(--head);color:#fff;padding:8px 16px;font:700 13px 'JetBrains Mono',monospace}
+.ih b{color:#22d3ee}.ih span{color:#a9bdd2}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.mail{padding:16px;background:var(--mail);border-right:1px dashed var(--line);font-size:15px}
+.hdr{font:13px/1.5 'JetBrains Mono',monospace;color:var(--soft);padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.hdr b{color:var(--ink)}
+.lnk{color:light-dark(#1d4ed8,#93c5fd);text-decoration:underline;font:13px 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+.mail .btn{display:inline-block;background:#1d4ed8;color:#fff;font-size:14px;font-weight:600;padding:4px 12px;border-radius:6px;margin:6px 0 2px}
+.pj{display:inline-block;font:13px 'JetBrains Mono',monospace;background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:6px;margin-top:6px}
+.sms{display:inline-block;background:var(--bg);border-radius:14px 14px 14px 4px;padding:10px 12px}
+.mail small{color:var(--soft)}
+.ans{padding:16px}
+.sit{padding:16px 16px 0;margin:0}
+.sit b{color:var(--accent);font:700 14px 'JetBrains Mono',monospace;margin-right:8px}
+.body{padding:12px 16px 16px}
+.ch{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.b{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 15px Inter,Arial,sans-serif;cursor:pointer}
+.b[aria-pressed=true]{background:var(--head);border-color:var(--head);color:#22d3ee}
+.b:hover{border-color:var(--accent)}
+.f{display:block;margin-top:8px}
+.f span{display:block;font:700 12px 'JetBrains Mono',monospace;color:var(--accent);margin-bottom:4px}
+textarea,input[type=text],select{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,Arial,sans-serif}
+textarea{resize:vertical;min-height:48px}
+.grp{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.grp label{font-weight:600}.grp input{flex:1;min-width:220px}
+.plan{background:#fbfdff;border:1px solid var(--line);border-radius:16px;padding:8px;margin-top:16px}
+.plan svg{display:block;width:100%;height:auto}
+.pin{cursor:pointer}
+.badge{display:inline-block;font:700 13px 'JetBrains Mono',monospace;padding:3px 10px;border-radius:8px;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}.badge.ko{background:var(--kobg);color:var(--ko)}.badge.mid{background:var(--midbg);color:var(--mid)}
+.k{font:700 12px 'JetBrains Mono',monospace;color:var(--accent);margin:10px 0 2px}
+.ans p,.body p{margin:0}
+.q{margin-top:14px}.q .qt{font-weight:700;margin:0 0 8px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;margin-top:8px;padding:8px 14px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:16px/1.35 Inter,Arial,sans-serif;text-align:left;cursor:pointer}
+.opt b{flex:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:var(--line);font:700 13px 'JetBrains Mono',monospace}
+.opt.good{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--ko);background:var(--kobg)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--bg)}
+.fb strong{color:var(--accent)}
+.lab{font:700 13px 'JetBrains Mono',monospace;margin:0 0 4px}.lab.r{color:var(--accent)}.lab.c{color:var(--ok)}
+.aq{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}.aq:first-of-type{border-top:0;margin-top:0;padding-top:6px}
+.qq{margin:0;font-weight:600}
+.warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--midbg);color:var(--mid);font-weight:600}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:14px;align-items:start;margin-top:14px}
+.items>*{margin-top:0}
+#tp1 .items{grid-template-columns:repeat(auto-fill,minmax(min(100%,760px),1fr))}
+.items>.act,.items>.card,.items>.item:only-child{grid-column:1/-1}
+@media(min-width:1100px){#tp3.on{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 24px;align-items:start}
+#tp3>.when,#tp3>h2,#tp3>.cons{grid-column:1/-1}#tp3>.plan{position:sticky;top:12px}#tp3>.items{grid-template-columns:1fr}}
+body{line-height:1.65}
+.items{gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,640px),1fr))}
+#tp2 .items{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.card{padding:clamp(18px,2vw,28px);margin-top:22px}
+.ih{padding:12px 22px}
+.body{padding:22px 24px 26px}
+.sit{padding:22px 24px 0;font-size:17px;line-height:1.6}
+.ans{padding:22px 24px}.mail{padding:22px 24px}
+.fm p{margin:0 0 12px;max-width:72ch}.fm p:last-child{margin-bottom:0}
+.fm p.en{padding-left:1.7em;text-indent:-1.7em}
+.qq{font-weight:400;font-size:17px;line-height:1.6}.qq p:first-child{font-weight:600}
+.qn{font:700 12px 'JetBrains Mono',monospace;color:var(--soft);letter-spacing:.06em;margin:0 0 8px}
+.mt2{font:700 21px/1.25 'Space Grotesk',Arial,sans-serif;margin:0 0 18px}.mt2+.qq p:first-child{font-weight:400}
+.links{margin:18px 0 0;gap:12px}
+.aq{padding-top:26px;margin-top:26px}.aq:first-of-type{padding-top:20px;margin-top:0;border-top:0}.act .aq:first-of-type{padding-top:0}
+.k{margin:20px 0 8px;letter-spacing:.06em}
+details.spoil{margin-top:20px}details.spoil>.k:first-of-type,details.spoil>.badge+.k{margin-top:14px}
+.f{margin-top:18px}.f span{margin-bottom:6px}
+.ch{margin-top:14px}
+.act .lab{margin-bottom:18px}
+.cons,.ctx{line-height:1.7}
+.b.go{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#08111f)}
+body.diapos header{padding-bottom:12px}body.diapos header h1{font-size:clamp(18px,1.8vw,26px);margin:4px 0 0}body.diapos .back{display:none}
+body.diapos .cons,body.diapos .ctx,body.diapos .plan,body.diapos .tools,body.diapos .suite,body.diapos .view>.when,body.diapos .view>h2{display:none!important}
+body.diapos .view.on{display:block!important;max-width:900px;margin:0 auto;padding-bottom:110px}
+body.diapos .items{display:block}
+body.diapos .u{display:none}body.diapos .u.cur{display:block}
+body.diapos .items>*:not(.cur):not(.has){display:none}
+body.diapos .aq{border-top:0;margin-top:0}
+.dbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--head)}
+.dbar[hidden]{display:none}
+.dbar button{font:600 16px Inter,Arial,sans-serif;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid #1d3a5c;background:#0d1b2e;color:#e6f1fb;cursor:pointer}
+.dbar button:hover{border-color:#22d3ee}.dbar button:disabled{opacity:.4;cursor:default}
+.dbar button.go{background:#22d3ee;border-color:#22d3ee;color:#08111f}
+.dbar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#dn{font:700 16px 'JetBrains Mono',monospace;color:#22d3ee;min-width:7ch;text-align:center}
+details.spoil>summary{list-style:none;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px dashed var(--accent);background:var(--bg);color:var(--accent);font-weight:600;cursor:pointer}
+details.spoil>summary::-webkit-details-marker{display:none}
+details.spoil>summary:hover{background:var(--panel)}
+details.spoil>summary:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}
+details.spoil>summary .h,details.spoil[open]>summary .s{display:none}
+details.spoil[open]>summary .h{display:inline}
+details.spoil[open]>summary{border-color:var(--line);color:var(--soft);margin-bottom:10px;min-height:34px;font-size:14px}
+.sit+.body>details.spoil{margin-top:2px}
+.suite{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.nav-b{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;text-decoration:none}
+.nav-b:hover{border-color:var(--accent)}.nav-b.go{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#08111f);margin-left:auto}
+#verrou{margin-top:20px}#verrou label{display:block}.vrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#vcode{font:700 20px 'JetBrains Mono',monospace;letter-spacing:.2em;width:11ch;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#vmsg{margin:10px 0 0;color:var(--ko);font-weight:600;min-height:1.5em}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px;color:var(--soft);font-size:14px}
+.stack td:first-child{font:700 14px 'JetBrains Mono',monospace;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font:700 12px 'JetBrains Mono',monospace;color:#22d3ee;background:var(--head);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.view{display:none}.view.on{display:block}
+@media(max-width:720px){.two{grid-template-columns:1fr}.mail{border-right:0;border-bottom:1px dashed var(--line)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font:700 12px 'JetBrains Mono',monospace;color:var(--soft)}}
+header .wrap{position:relative}.theme{position:absolute;top:0;right:0;font:600 13px Inter,Arial,sans-serif;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #1d3a5c;background:transparent;color:#e6f1fb;cursor:pointer}.theme:hover{border-color:#22d3ee;color:#22d3ee}.theme:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}@media(max-width:560px){.theme{position:static;float:right;margin:0 0 8px 12px}}body.diapos .theme{display:none}header nav{display:none}header{padding-bottom:clamp(20px,3.5vw,32px)}.view>.when,.view>h2{display:none}#fiche code{font:600 .95em "JetBrains Mono",monospace;background:rgba(14,116,144,.14);color:#0E7490;padding:2px 7px;border-radius:5px}#fiche td{vertical-align:top}.acct td{vertical-align:top}.lvl{display:inline-block;font:700 .72rem/1.3 system-ui,sans-serif;padding:2px 8px;border-radius:999px;white-space:nowrap;vertical-align:middle}.lvl.loc{background:rgba(14,116,144,.16);color:#0E7490}.lvl.off{background:rgba(180,83,9,.16);color:#B45309}</style><style>
+.view{display:block}.hist{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:4px 0 18px}.hist p{margin:0 0 6px}
+.lab{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;margin:0 0 22px}
+.post{background:var(--card,#fff);border:1px solid var(--line,#d6e0ea);border-radius:14px;padding:18px 20px}
+.post .who{font-weight:700;margin:0 0 8px}.post p{margin:0 0 6px;line-height:1.6}
+.fam h2{margin:28px 0 12px}.fam .doc{border-left:3px solid #F59E0B;padding:6px 0 6px 14px;margin:6px 0 0}
+.jt{width:100%;border-collapse:collapse;margin:8px 0 12px}.jt th{text-align:left;font-size:.8rem;letter-spacing:.06em;padding:8px;border-bottom:2px solid var(--line,#d6e0ea)}
+.jt td{padding:6px 6px;vertical-align:top}.jt input,.jt select{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:8px;border:1px solid var(--line,#cbd5e1);background:var(--field,#f1f5f9);color:inherit;font:inherit}
+.jt td.x{width:44px}.jt button{padding:8px 12px}
+.chk{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line,#e2e8f0);line-height:1.6}
+.chk input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:#0E7490}.chk b{display:block}
+.flags{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.flags label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.flags input{padding:10px;border-radius:8px;border:1px solid var(--line,#cbd5e1);background:var(--field,#f1f5f9);color:inherit;font:inherit}
+.fiche table{width:100%;border-collapse:collapse}.fiche td,.fiche th{padding:12px;border-bottom:1px solid var(--line,#e2e8f0);text-align:left;vertical-align:top;line-height:1.6}
+.big-code{font:700 2.4rem/1 "JetBrains Mono",monospace;letter-spacing:.2em}
+.guide h2{margin:34px 0 10px}.guide h3{margin:22px 0 8px}.guide p,.guide li{line-height:1.7}.guide pre{white-space:pre-wrap;background:#08111F;color:#E2E8F0;padding:16px;border-radius:10px;font:500 .92rem/1.6 "JetBrains Mono",monospace;overflow:auto}
+.guide table{width:100%;border-collapse:collapse;margin:8px 0 16px}.guide td,.guide th{padding:10px;border-bottom:1px solid var(--line,#e2e8f0);text-align:left;vertical-align:top;line-height:1.6}
+.sel{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.sel select,.sel input{padding:10px 12px;border-radius:8px;border:1px solid var(--line,#cbd5e1);background:var(--field,#f1f5f9);color:inherit;font:inherit}
+.hero{display:block;width:100%;height:auto;border-radius:16px;margin:0 0 18px;border:1px solid #1E3147;background:#0A1420}</style></head><body>
+<header><div class="wrap"><button type="button" id="theme" class="theme" aria-label="Changer de thème : clair ou sombre">Mode sombre</button><p class="back"><a href="../">← Le parcours</a></p><div class="tag">JOUR 2 · TEMPS 2 · MATIN</div>
+<h1>Temps 2 · Emménagez : la famille s’installe</h1></div></header>
+<main><div class="wrap"><svg class="hero" viewBox="0 0 1000 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Emménager et verrouiller : une maison, un gros cadenas et la famille"><rect width="1000" height="200" fill="#0A1420"/><line x1="0" y1="172" x2="1000" y2="172" stroke="#1E3147" stroke-width="2"/><path d="M114 76 L195 42 L276 76 Z" fill="#123047" stroke="#2A4A66" stroke-width="2"/><rect x="120" y="76" width="150" height="96" rx="6" fill="#0E2335" stroke="#2A4A66" stroke-width="2"/><rect x="181" y="138" width="28" height="34" rx="4" fill="#0B1826" stroke="#2A4A66" stroke-width="2"/><rect x="300" y="96" width="92" height="74" rx="12" fill="#0E2335" stroke="#22D3EE" stroke-width="4"/><path d="M312 96 v-16 a34 34 0 0 1 68 0 v16" fill="none" stroke="#22D3EE" stroke-width="8"/><circle cx="346" cy="128" r="9" fill="#22D3EE"/><rect x="342" y="132" width="8" height="22" rx="3" fill="#22D3EE"/><circle cx="470" cy="150" r="14" fill="none" stroke="#FBBF24" stroke-width="5"/><line x1="483" y1="150" x2="530" y2="150" stroke="#FBBF24" stroke-width="5"/><line x1="520" y1="150" x2="520" y2="162" stroke="#FBBF24" stroke-width="5"/><circle cx="650" cy="120" r="12" fill="#67E8F9"/><path d="M634 154 a16 16 0 0 1 32 0 Z" fill="#67E8F9"/><circle cx="728" cy="120" r="12" fill="#34D399"/><path d="M712 154 a16 16 0 0 1 32 0 Z" fill="#34D399"/><circle cx="806" cy="120" r="12" fill="#FBBF24"/><path d="M790 154 a16 16 0 0 1 32 0 Z" fill="#FBBF24"/><circle cx="884" cy="120" r="12" fill="#F87171"/><path d="M868 154 a16 16 0 0 1 32 0 Z" fill="#F87171"/></svg>
+<section class="card ctx"><p>Vous avez repéré les portes 🔑 Maintenant, vous <b>emménagez</b> : une maison à brancher, et surtout à verrouiller avant d’y faire entrer la famille.</p><p>Objectif : le coffre-fort est posé et chaque habitant a son compte, avec le niveau d’accès qui lui convient. Les mots de passe sont imposés, et volontairement faibles : c’est ce que le client a demandé. Cet après-midi, vous passerez de l’autre côté pour jouer le cambrioleur chez les voisins, puis vous réparerez tout chez vous 😏</p></section>
+
+<section class="card"><p class="k" style="margin-top:0">🔑 VOTRE MAISON · DOSSIER SECRET</p><p>Le formateur vous donne le code de votre maison, à l’oral. Ne le montrez à personne : c’est VOTRE terrain.</p><form id="fform" class="sel"><select id="fmaison"><option value="1">Maison 1 · 8124</option><option value="2">Maison 2 · 8125</option><option value="3">Maison 3 · 8126</option><option value="4">Maison 4 · 8127</option><option value="5">Maison 5 · 8128</option></select><input type="password" id="fcode" placeholder="Code du dossier" autocomplete="off"><button type="submit" class="b">Ouvrir mon dossier</button></form><p id="fmsg" role="status"></p><div id="fiche" class="fiche"></div></section>
+
+<section class="card"><p class="k" style="margin-top:0">🎯 VOS MISSIONS DU MATIN</p>
+<label class="chk"><input type="checkbox" data-k="t1.0"><span><b>🔌 Branchez-vous</b>Connectez-vous à votre maison (rasp.local, votre port, compte admin / admin).</span></label>
+<label class="chk"><input type="checkbox" data-k="t1.1"><span><b>🗝️ Changez la clé maîtresse</b>Remplacez tout de suite le mot de passe du compte admin par un mot de passe long, connu de vous seul. C’est VOTRE compte de chantier : il ne figure pas dans le dossier, et personne ne doit pouvoir le deviner.</span></label>
+<label class="chk"><input type="checkbox" data-k="t1.2"><span><b>💎 Cachez le trésor</b>Posez le coffre-fort : une entrée « Texte » nommée « Coffre-fort » qui contient le code de votre dossier (tutoriel 1). C’est le butin que le cambrioleur viendra chercher cet après-midi.</span></label>
+<label class="chk"><input type="checkbox" data-k="t1.3"><span><b>👨‍👩‍👧 Créez les comptes, chacun au bon niveau</b>Un compte par ligne du dossier (tutoriel 2). Pour chaque personne, posez l'identifiant et le mot de passe imposés, puis réglez son niveau d'accès : <strong>Administrateur</strong> ou simple utilisateur, <strong>Accès local uniquement</strong> ou non, compte <strong>actif</strong> ou à désactiver. C'est le cœur du travail : qui a le droit de faire quoi, et depuis où. Les mots de passe faibles, on les garde tels quels ce matin.</span></label>
+<label class="chk"><input type="checkbox" data-k="t1.4"><span><b>🔑 Vérifiez les droits de chacun</b>En navigation privée (tutoriel 8), connectez-vous avec chaque compte. Qui peut modifier les réglages (admin) ? Qui ne voit que son usage ? Un compte en accès local se connecte-t-il de l'extérieur ? Le compte désactivé refuse-t-il bien la connexion ?</span></label>
+<label class="chk"><input type="checkbox" data-k="t1.5"><span><b>🕵️ Espionnez votre propre famille</b>Lisez leur annuaire public, puis comparez avec votre dossier. Quels mots de passe un inconnu pourrait-il deviner ? Notez vos pronostics : vous vérifierez cet après-midi.</span></label>
+<label class="chk"><input type="checkbox" data-k="t1.6"><span><b>🔔 Bonus · Posez un piège</b>Une automatisation qui vous prévient dès que la porte d’entrée s’ouvre. Vous saurez si on vous rend visite.</span></label>
+</section>
+
+<section class="card"><p class="k" style="margin-top:0">📝 MA FICHE DE CHANTIER</p>
+<label class="f"><span>MES COMPTES · QUI, QUEL IDENTIFIANT, ADMIN OU NON (JAMAIS LES MOTS DE PASSE)</span><textarea data-k="t1.comptes" rows="5"></textarea></label>
+<label class="f"><span>MES PRONOSTICS · QUELS COMPTES VONT TOMBER, ET POURQUOI</span><textarea data-k="t1.choix" rows="5"></textarea></label>
+<label class="f"><span>CE QUI M’INQUIÈTE DANS LES DEMANDES DU CLIENT</span><textarea data-k="t1.non" rows="4"></textarea></label>
+</section>
+
+<div class="tools"><span>Vos notes restent sur cet ordinateur.</span><button type="button" class="b" id="raz">Effacer mes notes</button></div>
+<nav class="suite" aria-label="Suite du parcours"><a class="nav-b" href="../">← Le parcours</a><a class="nav-b go" href="../tp-3-enquete/">Après-midi : l’enquête →</a></nav>
+</div></main>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S={};try{S=JSON.parse(localStorage.getItem('tebcc-j2-labo-v1'))||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem('tebcc-j2-labo-v1',JSON.stringify(S))}catch(e){}};
+const get=k=>k.split('.').reduce((o,p)=>o==null?o:o[p],S);
+const set=(k,v)=>{const p=k.split('.');let o=S;for(const x of p.slice(0,-1))o=o[x]=(o[x]&&typeof o[x]==='object')?o[x]:{};o[p[p.length-1]]=v;save()};
+function restore(){$$('[data-k]').forEach(el=>{const v=get(el.dataset.k);if(el.type==='checkbox')el.checked=!!v;else el.value=v==null?'':v})}
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;set(k,t.type==='checkbox'?t.checked:t.value)});
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;set(k,t.type==='checkbox'?t.checked:t.value)});
+function rows(id,cols,box){const draw=()=>{const L=get(id)||[];
+ box.innerHTML=`<table class="jt"><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr>${L.map((r,i)=>`<tr>${cols.map(c=>`<td>${c[2]?`<select data-k="${id}.${i}.${c[0]}"><option value=""></option>${c[2].map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input data-k="${id}.${i}.${c[0]}" autocomplete="off">`}</td>`).join('')}<td class="x"><button type="button" class="b" data-del="${i}" aria-label="Supprimer la ligne">×</button></td></tr>`).join('')}</table><button type="button" class="b" data-add>+ Ajouter une ligne</button>`;
+ restore()};
+ box.addEventListener('click',e=>{const L=(get(id)||[]).slice();if(e.target.closest('[data-add]')){const o={};cols.forEach(c=>o[c[0]]='');if(cols[0][0]==='h'){const d=new Date();o.h=d.toTimeString().slice(0,5)}L.push(o);set(id,L);draw()}
+  const d=e.target.closest('[data-del]');if(d){L.splice(+d.dataset.del,1);set(id,L);draw()}});
+ if(!(get(id)||[]).length){set(id,[{}])}draw()}
+const rz=$('#raz');if(rz){let armed=false;rz.addEventListener('click',()=>{if(!armed){armed=true;rz.textContent='Confirmer : tout effacer';setTimeout(()=>{armed=false;rz.textContent='Effacer mes notes'},4000);return}try{localStorage.removeItem('tebcc-j2-labo-v1')}catch(e){};location.reload()})}
+
+const F={"1": {"s": "wzPOiCodSXjTX1uut/akSw==", "i": "spsQ11j/VB3gFpjM", "n": 600000, "c": "CkVgej/OPjAkipQbCL8ECsFQm26tX/cARm664pYa2U02TlzgWg+yN3+sWSUwPcGrcEpgkwKj2kjicJiZLmREJHIWMFLNqn/z81p7sqiKP3Ws+GsG8M8B6nnqvSZT4Dsge5VS7qrqyF3NHm7OiP/3NtbPy2M9Lp9RIsjiDk9p8yxlSG2YFkfZk4N2cu7NQKw89BFs5EdZNEuto6ITuTVtJ5/3vAWwJDgJL4BJee2KZIC8RP68qMIztq1vbOP8kJCdzCw8Mqnb0VoaMLqGwrGZS8jqJ7gVpNTDG9FCvwFwEVEVlzX4YsL2eUIv2E6wNeNupPT5Gls1lNy2fiTDYiYgERbE39MlBQcfh4dU54tHl8iU39deKxb3QBOCOHP8qjGVVeFIt6WHcCFCed22DN/Kz1bTF2emZu+PV/M0zUX8YU9z9jewrgtzhrI0msJooW2rjDkStoV98nqA2tJh1Xs8RBOJzQwafCBdfYWbDXy8gssGdQd4hCaBx8YuDAhm0dhZZNzVg0i1121xv5tLlmU/E3biGAdIeeo23nN1K4+ckUQ6JxuX9m9UG0MTrxajak6zSa3xbCjcNepJZydkUx+KbyZMyk2gstkGKbfd16johG1A1pddighvP6/ejEO3Pf62ymUptc9Zj+Ju62oPK27KIfrmFDBehBsMJBDi0s/e6DVZeBhOYotNr+ReSaJqqj2kzfLS7gU1O9myVUfGA4HXkAaY1WMA0be8Qq0LovfnhnaQHn6D+utXP0VYDstdbCpdel8/rj5zTxLIC3MapUP7gWysfBQBTi8+k9WKLnYjLVAMQHT5Mlstfcfs0KpU7zUHH1H8VTJxB9zQzOIIWNh5Dd0mUldg5hjN1NLDExkt7dL+4aeYHfajIPd6aMYs39or/vHLIvatIe4xOJ4gIEK+LyftlytJP4TMu4LtHfusVGnym60P8e67emj/cRBeN/mCSKQbmWKFZIqPu6MD9vCMOiZz91HP5/AcaVak6LqzasQA/F3gmOEQU1SWEORgRavIJgaiFZ+S09rNqTtMpq28cGBDydmNLXn9Y83KSiSHq/re7qQablvmLk6QZitqscEPv7Z1t0niwgHSEl147B3F7il22INRYxaFC78JDFBucBFSU7ukphLAt2FUQhLIjM5XBjdSPTHUe5N3W8bBOXfJUkaEk8E5L0zDtV1ME4opqGRw9pWBB/mrv5DHWUkBPOHbJQVWkIMtRYTP5Pvlgr0bkIChLP9riFf6rjm4DoBU2EFsal9AS/+RgvUeToNyYvUuEKbs7IxYUn6RegdneGN/D/KlobnNlCG7LLCXdUYOrh8F1T1oxAQGIPco3u5Sapr41UrlA6qj2b5sXGUNqZkVCOdi3GQ9A+cVhbyL2eci1DgqBLDmSSMJXDLcUb6aQt4S3NTaCyjF0ckgllR3FzOGs19X6BDANhdDOvBZ0itHOXkfivcsjAZ4Mbhx3QwefcyYkh5kNSNUzgbffSEF10yV4BBilPrjwxfX0RY76uqIaY9SnjGVUJ07NpqQRUG36G6iu08E+MPo5F99oK7xT8k4wgdFXJpezXhbZCbh0VOUP6lwf9CaLp1nqFIOaOet4twcYangGayI3NmN68jZ8SejffxCuyl2sfX55kG/Ao9FIH6fNt4OY11XXKV8E1K0YXK+BSQnRllM4hafJN1b7e+mUhv/AXAy8qEx8Sb98n0WsJ8iIkqft1I/lfFlWWw3Xe6wK6C4O8Pbqsp7HkYZHJ0hFgdkk6XrhSSzl/VoA17OaGrCuC4bq07M5CzdLGhE7G63bzGtLmTmyzQ0ppBQbWfEUYaGaMHI23Z8NKIQEznOVOX1mTMKBL4LuTshQYfK09sGmC7p93TSuopam380f7wdltVg7DO/ISFU06uheiZizm/BZ9tdmCvjo17a2/rFlmhCovmbwraqbU0nRb4q3L+RQZvxbLU9LuhsIwOfvwpkfmonINc32v26G65NFMe/WItB9he9ZhvmCfSZ"}, "2": {"s": "ntTZmw37WtHmI6YZ8Ktiyg==", "i": "g3mJ8ePBBU+LkN3M", "n": 600000, "c": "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"}, "3": {"s": "otAg48fDud5vDdGxTYWXKg==", "i": "hhRayvtV/y087HIf", "n": 600000, "c": "7rPcOO/RzqbSxlRVCOYH3EAjmYu9AVmokCWupzZo3c0AZv/KLF3cVUTuAPNyhvW2LCiVc2TA8V7vMIMkpuAIDRPri2FXqJejCOqOQhUQSlJenhjth97OSG5lEKHbhcq/IVkvILnKjtolZ1eqFQNud63//lSJP7PFC4kSLCugFQdgXGDsOvV5RAiLzXhwzh+XgyYMYxGvEAqaApe3S3A5FKhYsPNkIdUXju/IS+L4zblA9EKJi63qAFlYwk51yc4rT/HiMSPr6O0rcWnLW/CIPw9BPbe41/+gii7FqtRiwmKwUM1JWm+bAd/YuVjQ3E3lvBlX6KIWGy5rh+xDAHegZ1R+rD+J1q8oyiruUgbBjX9tCwdCMR1dGEOHA33f8wT/0g5qo3Q28uxWNlVvDee5VKdmliz7fzaFgORaM7N1+PnVFes2kN+OlkE8kscIMsKai72U1rKa75MR068Ys8/Ycv9eRjE1m090EvXE2Jg4EmdtwH1iIemlyUszvVtGu/4wHvvrbLknmIpz1svbCsLsuTImJTdMZv2UVXG6USqvruzJz0VsOpEqtu/nXUTRDCShH8rrbyPXeGhoxpMSGWYjBtXwumGOdAWjH5UsawUJ7MbSfhnxddMDHGtg3R784E+IobS0QWA+CsqAvRytkw2WZUCGsgstLasmL9Rj9caZaIhLokwq9k1fwYDPvXOt5180OeFMRx4pwL76xxV4XaHLQzS0YBuJJevnkDLdLeZSBNsfJD0Yog1CdlcRPMAENUl8lHhaCztt8wmLyMDp81AALpaaY02zu9Qi3xO0Oe7ZZQoqBOMlgIWtQGV+jvxS7mYmx1WVaNbTjXKO/Y5yqSTKbUJlcKaCLroCvqNxCC/exQepZF59IRmgP4jeXWFYjXgjb/yNejfdJBGr2dS227qyma2oXP/UuZRJfYqkmfJdJcvJpHWbO2MvJv59V1+N7b6Eu4Zb3Mg6bDZ98w56nbhfQta9wYZ9Lxy0e2RJjeMC7o+xHIs/KMsEpC+yjxvBnYBRImDllae1BqcVshx6NV5S7HRAIApVjhV25wXRqd8b15ZVx9uEwLjVUzAYZ+NSSzu9WDWhAcgludGPjgqUhz03bOLBlVno0R9BOZtGww19wcoPQB+dJ+1gVLIalTjVr9kqe+75ZugSpBKV5Xc3F6++o/bwmx0LLggC9HgLinDcg08wwQ8+t5QQHWQgKBNZUp6FGRaccFn5wHnHIz1P6VyAlwuojctNLaJtTgblSD5PgZUbRSzUMj+udl6xn7oXffJGHwqq0f4VbJ32XN+S2yTTKlKE6WLlZNwU2mvAT5jibEKNv4lQtbwdE8XR2K8QMt4bnIT/3DmWesdqk7NYZLvc9Xmbbva6K85rjdgEVxiq2Ntjr2Qlzj6Z2Mg7s4rSZ+K1zO4KBmLzKT3ZSa3WX4+JJI7u16pjD5tjHtZvYVAL+Qv/HE6CnNdw9rh1tDKy8PWrJPkbWxSsafZy1q2lwQQ4MBQVYei7kgdRTBYJ9wb4P8KEyJ7A9Y800HqmO0vRjr+AzyygagUWmr5aTRdP7DkS00DkYM8P9QtZLm2QHBUX9NuMJVkqHSWTD4GvFrbqZbbtU8HiKgnpTbzFHACaBkLqzvBA1mqZkupTc2fX4QXPuXa5Tegi85X5FGjQee3pP0ljQpFxh5EAFjD30DtB+huP+lKAHQ05y8hV44PDYbrgXGpBnJz1mCt3n3M4iv0="}, "4": {"s": "Zy1MZpmQbDOJNj3+OQY5Wg==", "i": "Wp6BvGfDVumrORJr", "n": 600000, "c": "pdPSyt3yu5enQ4NDPWR9AzanGDrq1xepkyccu6wXfNjNmNrY9SesMnHdoWQJdQnwtGBMUOOtsPg5iJ5cIqStxG56kgh/OBtuA7vkEvl7Hu7dEgXPt7hsQptscYxQdqP/tOyD+9Qw5P2Qq+psn/O5adnm/ikPcXJkSA7QDlLgT56CQeYX1QxEw/pj/X3LwCjgKCoOrg4ORACX7WyWyCmjexINWGa7/Y7l2jxX3v0HSQncUifD4gKcudRUTq0K6YcneVyRIyA5vgjpbUxteeUJs02jVIRDHNOtZWJBFdNqAyPGCvy3j8soeQa+FNpXKVvc9z3kl02/tjTUO8MCFN0POw5fj2eQ3TVHeRDmludMz8riz3MSlTkTQ0s4iEVZ5nH79nPrxSaTHq5IjJ/IPyA+PQxVK9lTVUKyneK26PUYMrSqsefCq8I9rzBcFFQY/hIQFYkwrIlANtP1K/XIsaMZiw7AazkY/51nuArQOgXMFlqt/mwVt5ReBT/f5oCuooe5VH9ZZqUvxHMR4u0AWUqeFfJc7YZ3DeAgiy3zM7UBXyoL93VZr6zu+34B61gNRMYG7YI7OB1HYXAXGnlrRUR2BWjKhyuEasyaOkjGh1Rw+3a7hmfJ+2Ep76sMaIujsIas37oUXUgl4Yc+e91fyUYSqEcWw5vFT7CB572KdJ9hvRZoWGgEYh5Fq0hVtSYJzacgZAExJGU//JHnacHXQIC46TO3YDIWHYfSxGwMiB3/vYqPJsl1kxFCvZuPOrt3BH1iuAzufjA4+77OVwFqjBWib69xtIbmLZhv2rADh7RJc2C+4eiJRm805F6kesWN5xcouYwjMIe/i1RQdXUnSQJNVM8bD+G7Q9uQmMJ0Y+LYoNIqbd/vc0SANZPiu+/i3DdmgFY4D0mrVQPzEZq5/znICoJUj9dBmhkHIXiTcStHMC0VrT7d6Du/FsNh8QkNrjLpIhqghIJg8quaWjn+BteDIKsJmX2LdvkAgqvYV1dWty7IXq99oZgEYw3VIOo8bjH7er7a1sHzVdnO3YMDslWs4duv3n79HQCOytTSn/jW6xbuiqhMo1s1Enu3+OPsdwDkQfZVJOTEs/3FpIBJpAjMTvXcnGhFNS7ousRiFk/HgT6tsdGR7t4LYACWg2ANY/9twI8GcZl2C5dif29Jeu/uv37MO5JnNuZyOISj6pscDC5Eyu2D6t3JCB0T5esbkNBWcxGpJa4zXQSQhI4LVlI3MzyNqWY4CAFaKMYWcKzfhy0Cf7TtFv7cKgZ0t4vXMjY0V/Pwu5SwSmD8aYE+zg67KebVjZWp4rHNHjQgFXGRnjHvrp5m4NjsdT8cqBrSj7dqWzCJwVPtIMAh9RMdziWc3AxptZYGrFg40pl2mKRKMJZ4iJqGzPZuha7zWqVejUri4u4iXDqGPbE3EVMt4516WBN1EwrVwgeDHwOeMv6/UfPz5GighP4t51zj4+bpfO2Y2TwnTe4muwr+1xc+NK1GXpLFaPa7W7pmCYMpCDTDfmFbyundZFm21agK6T5O3V8C5vqpYFwi/rx13dL6hslO+R3pIDHImqavk2pJfUKQG6T92+NR8RxHfffO9ify4Djf5Azx+gn2MnHfaDK/0Tc1Gjs/o9br7vjmNvzbWYtDGZgGiIaPAsAXbUnkjs+M6uOpmh/NzClOgZZRkWsE7M1S+lB+hH8kgXuMhqccppJEldVGf21MXdRtTD/dvga5auBISKKd/By20/Znk8kH5NSOwzg/R6XY/+k0ZiTPJA=="}, "5": {"s": "V98rG1KGD6GtbGBwI9rBIA==", "i": "/GHa9c8KP8jeai7h", "n": 600000, "c": "kzoRO6fGkM1UEUtvdEHQZBG8UELNqKZakq+2C3QXDsURJnUTxPVcdp+y+pevq/dXwhQGl885PMKW43ddx0zvUIX5AuO73V7ZTaGdkIkoylg98BrD2OwZ9aO25n9zi5aKI3x4OG7rN+0sfvhoBruRE5GAjHgGQWc0AlPi46MQtLLedHwBFofei+u7q/TmFVgI5bRdm8bNhoACJ71l0ClYXEwVCA6h+auTj/xNclmVZUUHZ8adwbVdXo2OtjbPljwEi9jd8ICifJpcHZC0X/rnT4KsP0Uzis7o0wYV4mnDpLPmx4tqSclNI3sqnyXnXSTie5x6yIOQyQZNJJ9uCCOtQnPhKPojV6D0ggIKMK03D2eF0cJzx21q5GGWxr5XnLBile8Fl7mPpwFkZXGgWUpQr7FcE2vqSrrw8PBFzgyFeo209otPG23yb9q6nal7m97u5BO5cO0b+eIgWl+/Bfez8cCnb6O3Z7Ms0JehgNSn3SrWZZRNwufjmw35Ar4tXhyRmeOTFYMb2XitQvb5200oDmTOJFx3kGi+I28D5WE6+zDLHP3gec9OD40CyGdhorzM+V2pm+4jX3VB/JVfionILO3/7gE/JtFj18bEq3aMG8T+jY2KcpYG/AaekWoBe98+uBvD6OzL+FhUN/j7LE6r2SM0ZrIliJ9ZAgCJ9YDZYtsszy/mf28A3t0tZTZyZkaOZ1XEBqfmHks/VM+j7m47y95IwRT8Ds+gO7Y22aEmMWefPYhhCL2gFQQFQ4tZE+xrnf5At2Yz8ggzL8Kwr4PWO3DQltDtuHVW7EndHoGEyhZp3Z1Scjt3r6fpwBTSQlFU5cInUuql62qKrGgR3LcaJ00cgdryfz9PaMPOVXobC3qAnRYQfFNt6epgPQZ8q6PYMUGGsuemAE18x/XWChQy01YGk8Bd6wfrHS1pR47r76dncetElHk0sZuZhRY30hf+RN3Z7PWC2Mi9aRrYRUwrh+urcQgRO5O+piE9uMxgdewt5WGxBjFdMLPFW5NQlwPkWOHZPTeqLSJ+5DZYLKIrmpKLW/GIkZHJaJgbHD832EUTqCESFIbqrIwdVMSAQ2PmmAbyMU+rdBBsC8hMW1kE6GavLwyJRD31nv20ciV559ohJHvsIMNC4xsm8LcHsPgaFwwMsJKw5B7AEq2jkz39XTybRB16/ilC2GUawUbS0tyNHiC0XP/YywgeLRq7SJIKSUGmwSFmjiX+V/APHlTOlGpOA/kk+8W+Q18PbLAVGZlZC+BqvqiMTveDdPVJvmvGd+u6R4of2/+Vy0OWChV1g1T5rRHa885swWeWRQCW1tgVmI8ELHTHueFwJ6oQ6hwCxKoHZEyRNKJ+QxM5/538UkgeKb8G+Hvb4R1eRlpoqzLTCYck7b8FIWwdTdZ/nm3M3XR/jXHrMP62tT6BoveQY68UthFk5gyghrzE6zf+TaeuzShP2RMgnVBOipdMc0opHku0OkYLcYne3rgIvya4rdLAwh9j0NRbz8/p8jGW4TuQDT9585X/Vsa7NEvLL3B4CsAHwidygBI23Y7JkR89P1l+LqrsCEftV5DJhyMXqqibVQeYSDbOtAcMdomyGvvGqpmHFvvZKuFr312WBeTL1cMaWFl2zZbn5mgdM3yGhAcxkjN1I/wkVHpS4Y5ZUfijUlcRbDnN/9QssCz0dVSA7SWre5lnyayfjuV4qzUV5fXc9iOQBvr9bkZvPnrdDJmhai3xK4jzxL0Rls0jlhE="}};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function dec(E,code){const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(E.s),iterations:E.n,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(E.i)},k,b64(E.c))))}
+function montre(m){$('#fiche').innerHTML=`<h2>Maison ${m.n} · ${esc(m.fam)} · port ${m.port}</h2><div class="hist">${m.intro.split('\n').map(l=>`<p>${esc(l)}</p>`).join('')}</div>
+<table class="acct"><tr><th>Qui</th><th>Identifiant</th><th>Mot de passe</th><th>Niveau d'accès à régler</th></tr>${m.membres.map(r=>`<tr><td><b>${esc(r.qui)}</b><br><span class="s">${esc(r.note)}</span></td><td><code>${esc(r.id)}</code></td><td><code>${esc(r.mdp)}</code></td><td>${r.admin?'<b>Administrateur</b>':'Utilisateur'}${r.local?' <span class="lvl loc">Accès local uniquement</span>':''}${r.actif===false?' <span class="lvl off">À désactiver</span>':''}<br><span class="s">${esc(r.pourquoi)}</span></td></tr>`).join('')}</table>
+<p class="k">LE CODE DU COFFRE-FORT</p><p class="big-code">${esc(m.coffre)}</p><p>Posez le coffre-fort avec ce code, créez chaque compte avec le niveau d'accès indiqué, puis faites vivre la maison normalement.</p>`}
+$('#fform').addEventListener('submit',async e=>{e.preventDefault();const n=$('#fmaison').value,c=$('#fcode').value.trim().toUpperCase();if(!c)return;
+ if(!(window.crypto&&crypto.subtle)){$('#fmsg').textContent='Ouvrez le site par http://localhost pour lire la fiche.';return}
+ $('#fmsg').textContent='Vérification…';try{const m=await dec(F[n],'TEBCC-'+c);montre(m);$('#fmsg').textContent='';try{sessionStorage.setItem('tebcc-fiche',n+'|'+c)}catch(_){}}catch(_){ $('#fmsg').textContent='Code incorrect.'}});
+(async()=>{try{const v=sessionStorage.getItem('tebcc-fiche');if(v){const[n,c]=v.split('|');$('#fmaison').value=n;const m=await dec(F[n],'TEBCC-'+c);montre(m)}}catch(_){}})();
+restore();</script>
+<script>(()=>{const b=document.getElementById('theme');if(!b)return;const r=document.documentElement;const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const maj=()=>{b.textContent=cur()==='dark'?'Mode clair':'Mode sombre'};b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('tebcc-theme',n)}catch(e){}maj()});maj()})();</script>
+</body></html>

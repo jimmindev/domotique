@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le jeu des identifiants</title>
+<script>try{var th=localStorage.getItem('tebcc-theme');if(th)document.documentElement.dataset.theme=th}catch(e){}</script>
+<style>
+:root{--bg:#0B1420;--card:#111F30;--line:#1E3147;--txt:#E6EEF6;--dim:#90A4B8;--teal:#22D3EE;--green:#34D399;--amber:#FBBF24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.6 "Inter",system-ui,Segoe UI,Roboto,sans-serif;padding:40px 20px}
+.wrap{max-width:900px;margin:0 auto}
+a.back{color:var(--teal);text-decoration:none;font:600 .9rem/1 "Inter",sans-serif}
+.eyebrow{color:var(--teal);font:600 .8rem/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;margin:18px 0 0}
+h1{font:700 2rem/1.2 "Space Grotesk",system-ui,sans-serif;margin:14px 0 6px}
+.lead{color:var(--dim);margin:0 0 24px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 18px}
+.note.reflex{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.06)}
+.note .k{font:600 .75rem/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+.note p{margin:0}
+.note .mono{font-family:"JetBrains Mono",monospace;color:var(--amber)}
+.house{margin:26px 0 0}
+.house h2{font:700 1.3rem/1.2 "Space Grotesk",sans-serif;margin:0 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 12px}
+.slot .clue{margin:0 0 12px;color:var(--txt);font-weight:600}
+.slot .fields{display:flex;gap:14px;flex-wrap:wrap}
+.slot label{flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:.78rem;color:var(--dim)}
+.slot input{padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:#06101C;color:var(--txt);font:600 1rem/1 "JetBrains Mono",monospace}
+.slot input:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.bar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 40%);padding:20px 0 4px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px}
+button{padding:13px 20px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--txt);font:700 1rem/1 "Inter",sans-serif;cursor:pointer}
+.saved{color:var(--dim);font-size:.85rem}
+</style></head>
+<body><div class="wrap">
+<a class="back" href="../../">← Le parcours du Jour 2</a>
+<p class="eyebrow">Atelier · Avant l'attaque</p>
+<h1>Le jeu des identifiants</h1>
+<p class="lead">Chaque maison a plusieurs comptes. À partir des indices de <a href="../../annuaire/" style="color:var(--teal)">l'annuaire public</a>, retrouvez l'identifiant et le mot de passe de chacun. Notez-les ici, au brouillon.</p>
+<div class="note"><p class="k">Comment on joue</p><p>On ne tape rien sur les machines pour l'instant&#160;: on déduit tout à partir de l'annuaire et on note ses trouvailles ci-dessous. Une fois vos mots de passe en main, vous irez les vérifier directement sur la vraie maison (le Raspberry qui vous est attribué).</p></div>
+<div class="note reflex"><p class="k">Le réflexe d'abord</p><p>Avant les indices, pensez au plus simple&#160;: beaucoup de boîtiers neufs gardent le compte d'usine <span class="mono">admin</span> / <span class="mono">admin</span>. S'il n'a jamais été changé, il ouvre tout.</p></div>
+<section class="house"><h2>Maison 1 · Famille Martin</h2><div class="slot"><p class="clue">Le post d'anniversaire du chien</p><div class="fields"><label>Identifiant trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m1.s1.id" placeholder="…"></label><label>Mot de passe trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m1.s1.pw" placeholder="…"></label></div></div><div class="slot"><p class="clue">Le post sur le club de foot</p><div class="fields"><label>Identifiant trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m1.s2.id" placeholder="…"></label><label>Mot de passe trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m1.s2.pw" placeholder="…"></label></div></div><div class="slot"><p class="clue">La fiche d'intervention dans la boîte aux lettres</p><div class="fields"><label>Identifiant trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m1.s3.id" placeholder="…"></label><label>Mot de passe trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m1.s3.pw" placeholder="…"></label></div></div></section><section class="house"><h2>Maison 2 · Famille Benali</h2><div class="slot"><p class="clue">Le post-it du frigo (Wi-Fi)</p><div class="fields"><label>Identifiant trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m2.s1.id" placeholder="…"></label><label>Mot de passe trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m2.s1.pw" placeholder="…"></label></div></div><div class="slot"><p class="clue">Le post d'anniversaire de l'enfant</p><div class="fields"><label>Identifiant trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m2.s2.id" placeholder="…"></label><label>Mot de passe trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m2.s2.pw" placeholder="…"></label></div></div></section><section class="house"><h2>Maison 3 · Famille Lefèvre</h2><div class="slot"><p class="clue">La fuite d'un site de sport</p><div class="fields"><label>Identifiant trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m3.s1.id" placeholder="…"></label><label>Mot de passe trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m3.s1.pw" placeholder="…"></label></div></div><div class="slot"><p class="clue">La publication de l'étudiant en coloc</p><div class="fields"><label>Identifiant trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m3.s2.id" placeholder="…"></label><label>Mot de passe trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m3.s2.pw" placeholder="…"></label></div></div></section><section class="house"><h2>Maison 4 · Famille Nguyen</h2><div class="slot"><p class="clue">L'annonce de location</p><div class="fields"><label>Identifiant trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m4.s1.id" placeholder="…"></label><label>Mot de passe trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m4.s1.pw" placeholder="…"></label></div></div><div class="slot"><p class="clue">Le post sur le chat de la maison</p><div class="fields"><label>Identifiant trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m4.s2.id" placeholder="…"></label><label>Mot de passe trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m4.s2.pw" placeholder="…"></label></div></div></section><section class="house"><h2>Maison 5 · Famille Garcia</h2><div class="slot"><p class="clue">Le post sur l'anniversaire de mariage</p><div class="fields"><label>Identifiant trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m5.s1.id" placeholder="…"></label><label>Mot de passe trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m5.s1.pw" placeholder="…"></label></div></div><div class="slot"><p class="clue">Le post de l'électricien de la famille</p><div class="fields"><label>Identifiant trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m5.s2.id" placeholder="…"></label><label>Mot de passe trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m5.s2.pw" placeholder="…"></label></div></div><div class="slot"><p class="clue">Le post avec le pseudo de jeu</p><div class="fields"><label>Identifiant trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m5.s3.id" placeholder="…"></label><label>Mot de passe trouvé<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="jeu.m5.s3.pw" placeholder="…"></label></div></div></section>
+<div class="bar"><button id="reset">Tout effacer</button><span class="saved" id="saved">Vos notes sont enregistrées sur cet ordinateur.</span></div>
+</div>
+<script>
+// Brouillon local : aucune réponse n'est stockée dans la page, rien n'est envoyé.
+var ins=document.querySelectorAll('input[data-k]');
+ins.forEach(function(el){
+  try{var v=localStorage.getItem(el.dataset.k);if(v!=null)el.value=v}catch(e){}
+  el.addEventListener('input',function(){try{localStorage.setItem(el.dataset.k,el.value)}catch(e){}});
+});
+document.getElementById('reset').addEventListener('click',function(){
+  ins.forEach(function(el){el.value='';try{localStorage.removeItem(el.dataset.k)}catch(e){}});
+});
+</script>
+</body></html>

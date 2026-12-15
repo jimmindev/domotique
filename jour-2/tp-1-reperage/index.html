@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temps 1 · Repérer les portes · Jour 2</title><meta name="description" content="Formation cybersécurité TEBCC, Jour 2 : comprendre les attaques.">
+<meta name="robots" content="index,follow">
+<script>try{var t=localStorage.getItem('tebcc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* VOICE: outil de travail clair pour adultes en formation, sans note
+   IDEA: le carnet de chantier numérique du technicien : on coche, on écrit, on argumente
+   PICTURE: les messages à analyser et le plan cliquable de la maison sont l'image
+   COLOUR and TYPE: charte du cours (bleu nuit, cyan, vert) ; Space Grotesk + Inter + JetBrains Mono
+   LAYOUT: bandeau sombre, une rangée d'onglets, une colonne de cartes */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef3f8,#08111f);--panel:light-dark(#fbfdff,#0d1b2e);--line:light-dark(#d5e1ec,#1d3a5c);
+--ink:light-dark(#0f1b2d,#e6f1fb);--soft:light-dark(#4a5b6e,#a9bdd2);--accent:light-dark(#0e7490,#22d3ee);
+--ok:light-dark(#047857,#34d399);--okbg:light-dark(#e3f6ee,#0f2f27);--ko:light-dark(#c2410c,#fb923c);--kobg:light-dark(#fdeee4,#33200f);
+--mid:light-dark(#b45309,#fbbf24);--midbg:light-dark(#fdf3dc,#33290f);--mail:light-dark(#ffffff,#101f33);--head:#08111f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+header{background:var(--head);color:#e6f1fb;padding:clamp(18px,2.4vw,30px) clamp(16px,3.5vw,56px) 0}
+.wrap{max-width:1760px;margin:0 auto}
+.tag{font:700 13px/1.3 'JetBrains Mono',monospace;color:#22d3ee}
+.back{margin:0 0 14px!important;font-size:14px}.back a{color:#22d3ee;text-decoration:none;font-weight:600}.back a:hover,.back a:focus-visible{text-decoration:underline}
+.tag.c{color:#fbbf24}
+h1{font:700 clamp(28px,4.6vw,40px)/1.05 'Space Grotesk',Arial,sans-serif;margin:8px 0 6px;text-wrap:balance}
+header p{margin:0;color:#a9bdd2;max-width:70ch}
+nav{display:flex;gap:6px;margin-top:20px;overflow-x:auto}
+nav a{flex:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px 12px 0 0;color:#a9bdd2;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a small{font:700 12px 'JetBrains Mono',monospace;color:#7f97b2}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav a[aria-current=page] small{color:var(--accent)}
+nav a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,.pin:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}
+main{padding:clamp(12px,1.6vw,24px) clamp(16px,3.5vw,56px) 48px}
+h2{font:700 clamp(22px,3.4vw,30px)/1.15 'Space Grotesk',Arial,sans-serif;margin:0 0 4px;text-wrap:balance}
+.when{font:700 13px 'JetBrains Mono',monospace;color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.6vw,24px);margin-top:16px}
+.cons ol{margin:8px 0 0;padding-left:22px}.cons li{margin:3px 0}
+.ctx{background:var(--head);color:#dbe6f1;border-color:var(--head)}.ctx b{color:#22d3ee}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.links a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:12px;color:var(--accent);font-weight:600;text-decoration:none;background:var(--bg)}
+.links a small{display:block;color:var(--soft);font-weight:400}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-top:14px;overflow:hidden;scroll-margin-top:16px}
+.ih{display:flex;justify-content:space-between;gap:10px;background:var(--head);color:#fff;padding:8px 16px;font:700 13px 'JetBrains Mono',monospace}
+.ih b{color:#22d3ee}.ih span{color:#a9bdd2}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.mail{padding:16px;background:var(--mail);border-right:1px dashed var(--line);font-size:15px}
+.hdr{font:13px/1.5 'JetBrains Mono',monospace;color:var(--soft);padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.hdr b{color:var(--ink)}
+.lnk{color:light-dark(#1d4ed8,#93c5fd);text-decoration:underline;font:13px 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+.mail .btn{display:inline-block;background:#1d4ed8;color:#fff;font-size:14px;font-weight:600;padding:4px 12px;border-radius:6px;margin:6px 0 2px}
+.pj{display:inline-block;font:13px 'JetBrains Mono',monospace;background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:6px;margin-top:6px}
+.sms{display:inline-block;background:var(--bg);border-radius:14px 14px 14px 4px;padding:10px 12px}
+.mail small{color:var(--soft)}
+.ans{padding:16px}
+.sit{padding:16px 16px 0;margin:0}
+.sit b{color:var(--accent);font:700 14px 'JetBrains Mono',monospace;margin-right:8px}
+.body{padding:12px 16px 16px}
+.ch{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.b{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 15px Inter,Arial,sans-serif;cursor:pointer}
+.b[aria-pressed=true]{background:var(--head);border-color:var(--head);color:#22d3ee}
+.b:hover{border-color:var(--accent)}
+.f{display:block;margin-top:8px}
+.f span{display:block;font:700 12px 'JetBrains Mono',monospace;color:var(--accent);margin-bottom:4px}
+textarea,input[type=text],select{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,Arial,sans-serif}
+textarea{resize:vertical;min-height:48px}
+.grp{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.grp label{font-weight:600}.grp input{flex:1;min-width:220px}
+.plan{background:#fbfdff;border:1px solid var(--line);border-radius:16px;padding:8px;margin-top:16px}
+.plan svg{display:block;width:100%;height:auto}
+.pin{cursor:pointer}
+.badge{display:inline-block;font:700 13px 'JetBrains Mono',monospace;padding:3px 10px;border-radius:8px;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}.badge.ko{background:var(--kobg);color:var(--ko)}.badge.mid{background:var(--midbg);color:var(--mid)}
+.k{font:700 12px 'JetBrains Mono',monospace;color:var(--accent);margin:10px 0 2px}
+.ans p,.body p{margin:0}
+.q{margin-top:14px}.q .qt{font-weight:700;margin:0 0 8px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;margin-top:8px;padding:8px 14px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:16px/1.35 Inter,Arial,sans-serif;text-align:left;cursor:pointer}
+.opt b{flex:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:var(--line);font:700 13px 'JetBrains Mono',monospace}
+.opt.good{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--ko);background:var(--kobg)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--bg)}
+.fb strong{color:var(--accent)}
+.lab{font:700 13px 'JetBrains Mono',monospace;margin:0 0 4px}.lab.r{color:var(--accent)}.lab.c{color:var(--ok)}
+.aq{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}.aq:first-of-type{border-top:0;margin-top:0;padding-top:6px}
+.qq{margin:0;font-weight:600}
+.warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--midbg);color:var(--mid);font-weight:600}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:14px;align-items:start;margin-top:14px}
+.items>*{margin-top:0}
+#tp1 .items{grid-template-columns:repeat(auto-fill,minmax(min(100%,760px),1fr))}
+.items>.act,.items>.card,.items>.item:only-child{grid-column:1/-1}
+@media(min-width:1100px){#tp3.on{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 24px;align-items:start}
+#tp3>.when,#tp3>h2,#tp3>.cons{grid-column:1/-1}#tp3>.plan{position:sticky;top:12px}#tp3>.items{grid-template-columns:1fr}}
+body{line-height:1.65}
+.items{gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,640px),1fr))}
+#tp2 .items{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.card{padding:clamp(18px,2vw,28px);margin-top:22px}
+.ih{padding:12px 22px}
+.body{padding:22px 24px 26px}
+.sit{padding:22px 24px 0;font-size:17px;line-height:1.6}
+.ans{padding:22px 24px}.mail{padding:22px 24px}
+.fm p{margin:0 0 12px;max-width:72ch}.fm p:last-child{margin-bottom:0}
+.fm p.en{padding-left:1.7em;text-indent:-1.7em}
+.qq{font-weight:400;font-size:17px;line-height:1.6}.qq p:first-child{font-weight:600}
+.qn{font:700 12px 'JetBrains Mono',monospace;color:var(--soft);letter-spacing:.06em;margin:0 0 8px}
+.mt2{font:700 21px/1.25 'Space Grotesk',Arial,sans-serif;margin:0 0 18px}.mt2+.qq p:first-child{font-weight:400}
+.links{margin:18px 0 0;gap:12px}
+.aq{padding-top:26px;margin-top:26px}.aq:first-of-type{padding-top:20px;margin-top:0;border-top:0}.act .aq:first-of-type{padding-top:0}
+.k{margin:20px 0 8px;letter-spacing:.06em}
+details.spoil{margin-top:20px}details.spoil>.k:first-of-type,details.spoil>.badge+.k{margin-top:14px}
+.f{margin-top:18px}.f span{margin-bottom:6px}
+.ch{margin-top:14px}
+.act .lab{margin-bottom:18px}
+.cons,.ctx{line-height:1.7}
+.b.go{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#08111f)}
+body.diapos header{padding-bottom:12px}body.diapos header h1{font-size:clamp(18px,1.8vw,26px);margin:4px 0 0}body.diapos .back{display:none}
+body.diapos .cons,body.diapos .ctx,body.diapos .plan,body.diapos .tools,body.diapos .suite,body.diapos .view>.when,body.diapos .view>h2{display:none!important}
+body.diapos .view.on{display:block!important;max-width:900px;margin:0 auto;padding-bottom:110px}
+body.diapos .items{display:block}
+body.diapos .u{display:none}body.diapos .u.cur{display:block}
+body.diapos .items>*:not(.cur):not(.has){display:none}
+body.diapos .aq{border-top:0;margin-top:0}
+.dbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--head)}
+.dbar[hidden]{display:none}
+.dbar button{font:600 16px Inter,Arial,sans-serif;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid #1d3a5c;background:#0d1b2e;color:#e6f1fb;cursor:pointer}
+.dbar button:hover{border-color:#22d3ee}.dbar button:disabled{opacity:.4;cursor:default}
+.dbar button.go{background:#22d3ee;border-color:#22d3ee;color:#08111f}
+.dbar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#dn{font:700 16px 'JetBrains Mono',monospace;color:#22d3ee;min-width:7ch;text-align:center}
+details.spoil>summary{list-style:none;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px dashed var(--accent);background:var(--bg);color:var(--accent);font-weight:600;cursor:pointer}
+details.spoil>summary::-webkit-details-marker{display:none}
+details.spoil>summary:hover{background:var(--panel)}
+details.spoil>summary:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}
+details.spoil>summary .h,details.spoil[open]>summary .s{display:none}
+details.spoil[open]>summary .h{display:inline}
+details.spoil[open]>summary{border-color:var(--line);color:var(--soft);margin-bottom:10px;min-height:34px;font-size:14px}
+.sit+.body>details.spoil{margin-top:2px}
+.suite{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.nav-b{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;text-decoration:none}
+.nav-b:hover{border-color:var(--accent)}.nav-b.go{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#08111f);margin-left:auto}
+#verrou{margin-top:20px}#verrou label{display:block}.vrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#vcode{font:700 20px 'JetBrains Mono',monospace;letter-spacing:.2em;width:11ch;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#vmsg{margin:10px 0 0;color:var(--ko);font-weight:600;min-height:1.5em}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px;color:var(--soft);font-size:14px}
+.stack td:first-child{font:700 14px 'JetBrains Mono',monospace;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font:700 12px 'JetBrains Mono',monospace;color:#22d3ee;background:var(--head);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.view{display:none}.view.on{display:block}
+@media(max-width:720px){.two{grid-template-columns:1fr}.mail{border-right:0;border-bottom:1px dashed var(--line)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font:700 12px 'JetBrains Mono',monospace;color:var(--soft)}}
+header .wrap{position:relative}.theme{position:absolute;top:0;right:0;font:600 13px Inter,Arial,sans-serif;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #1d3a5c;background:transparent;color:#e6f1fb;cursor:pointer}.theme:hover{border-color:#22d3ee;color:#22d3ee}.theme:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}@media(max-width:560px){.theme{position:static;float:right;margin:0 0 8px 12px}}body.diapos .theme{display:none}header nav{display:none}header{padding-bottom:clamp(20px,3.5vw,32px)}.view>.when,.view>h2{display:none}</style><style>
+.view{display:block}.hist{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:4px 0 18px}.hist p{margin:0 0 6px}
+.lab{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;margin:0 0 22px}
+.post{background:var(--card,#fff);border:1px solid var(--line,#d6e0ea);border-radius:14px;padding:18px 20px}
+.post .who{font-weight:700;margin:0 0 8px}.post p{margin:0 0 6px;line-height:1.6}
+.fam h2{margin:28px 0 12px}.fam .doc{border-left:3px solid #F59E0B;padding:6px 0 6px 14px;margin:6px 0 0}
+.jt{width:100%;border-collapse:collapse;margin:8px 0 12px}.jt th{text-align:left;font-size:.8rem;letter-spacing:.06em;padding:8px;border-bottom:2px solid var(--line,#d6e0ea)}
+.jt td{padding:6px 6px;vertical-align:top}.jt input,.jt select{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:8px;border:1px solid var(--line,#cbd5e1);background:var(--field,#f1f5f9);color:inherit;font:inherit}
+.jt td.x{width:44px}.jt button{padding:8px 12px}
+.chk{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line,#e2e8f0);line-height:1.6}
+.chk input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:#0E7490}.chk b{display:block}
+.flags{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.flags label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.flags input{padding:10px;border-radius:8px;border:1px solid var(--line,#cbd5e1);background:var(--field,#f1f5f9);color:inherit;font:inherit}
+.fiche table{width:100%;border-collapse:collapse}.fiche td,.fiche th{padding:12px;border-bottom:1px solid var(--line,#e2e8f0);text-align:left;vertical-align:top;line-height:1.6}
+.big-code{font:700 2.4rem/1 "JetBrains Mono",monospace;letter-spacing:.2em}
+.guide h2{margin:34px 0 10px}.guide h3{margin:22px 0 8px}.guide p,.guide li{line-height:1.7}.guide pre{white-space:pre-wrap;background:#08111F;color:#E2E8F0;padding:16px;border-radius:10px;font:500 .92rem/1.6 "JetBrains Mono",monospace;overflow:auto}
+.guide table{width:100%;border-collapse:collapse;margin:8px 0 16px}.guide td,.guide th{padding:10px;border-bottom:1px solid var(--line,#e2e8f0);text-align:left;vertical-align:top;line-height:1.6}
+.sel{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.sel select,.sel input{padding:10px 12px;border-radius:8px;border:1px solid var(--line,#cbd5e1);background:var(--field,#f1f5f9);color:inherit;font:inherit}
+.hero{display:block;width:100%;height:auto;border-radius:16px;margin:0 0 18px;border:1px solid #1E3147;background:#0A1420}</style></head><body>
+<header><div class="wrap"><button type="button" id="theme" class="theme" aria-label="Changer de thème : clair ou sombre">Mode sombre</button><p class="back"><a href="../">← Le parcours</a></p><div class="tag">JOUR 2 · TEMPS 1 · MATIN</div>
+<h1>Temps 1 · Repérer les portes</h1></div></header>
+<main><div class="wrap"><svg class="hero" viewBox="0 0 1000 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Repérage : une rangée de maisons avec leurs ports, et une loupe sur la porte ouverte"><rect width="1000" height="200" fill="#0A1420"/><line x1="0" y1="172" x2="1000" y2="172" stroke="#1E3147" stroke-width="2"/><path d="M64 106 L115 72 L166 106 Z" fill="#123047" stroke="#2A4A66" stroke-width="2"/><rect x="70" y="106" width="90" height="66" rx="6" fill="#0E2335" stroke="#2A4A66" stroke-width="2"/><rect x="101" y="138" width="28" height="34" rx="4" fill="#0B1826" stroke="#2A4A66" stroke-width="2"/><text x="115" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" fill="#67E8F9">8124</text><path d="M204 106 L255 72 L306 106 Z" fill="#123047" stroke="#2A4A66" stroke-width="2"/><rect x="210" y="106" width="90" height="66" rx="6" fill="#0E2335" stroke="#2A4A66" stroke-width="2"/><rect x="241" y="138" width="28" height="34" rx="4" fill="#0B1826" stroke="#2A4A66" stroke-width="2"/><text x="255" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" fill="#67E8F9">8125</text><path d="M344 106 L395 72 L446 106 Z" fill="#06231F" stroke="#34D399" stroke-width="2"/><rect x="350" y="106" width="90" height="66" rx="6" fill="#0E2335" stroke="#34D399" stroke-width="2"/><rect x="381" y="138" width="28" height="34" rx="4" fill="#0B3A2E" stroke="#34D399" stroke-width="2"/><text x="395" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" fill="#34D399">8126</text><path d="M484 106 L535 72 L586 106 Z" fill="#123047" stroke="#2A4A66" stroke-width="2"/><rect x="490" y="106" width="90" height="66" rx="6" fill="#0E2335" stroke="#2A4A66" stroke-width="2"/><rect x="521" y="138" width="28" height="34" rx="4" fill="#0B1826" stroke="#2A4A66" stroke-width="2"/><text x="535" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" fill="#67E8F9">8127</text><path d="M624 106 L675 72 L726 106 Z" fill="#123047" stroke="#2A4A66" stroke-width="2"/><rect x="630" y="106" width="90" height="66" rx="6" fill="#0E2335" stroke="#2A4A66" stroke-width="2"/><rect x="661" y="138" width="28" height="34" rx="4" fill="#0B1826" stroke="#2A4A66" stroke-width="2"/><text x="675" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" fill="#67E8F9">8128</text><circle cx="360" cy="110" r="60" fill="none" stroke="#22D3EE" stroke-width="6" opacity="0.9"/><line x1="403" y1="153" x2="450" y2="196" stroke="#22D3EE" stroke-width="11" stroke-linecap="round"/><ellipse cx="900" cy="150" rx="40" ry="26" fill="#0E2335" stroke="#2A4A66"/><path d="M878 130 l8 -18 8 14 M910 128 l8 -16 6 16" stroke="#2A4A66" stroke-width="2" fill="none"/><circle cx="890" cy="148" r="4" fill="#FBBF24"/><circle cx="912" cy="148" r="4" fill="#FBBF24"/></svg>
+<section class="card ctx"><p>Avant de visiter une maison, le cambrioleur fait le tour du quartier 🔭 : quelles portes ? quelles fenêtres ? Lesquelles sont ouvertes ?</p><p>En réseau, c’est pareil : on regarde quels <strong>ports</strong> sont ouverts sur une machine avant même d’essayer d’entrer. Aujourd’hui, la machine, c’est le <strong>Raspberry de la formation</strong> : votre terrain de jeu, et rien d’autre.</p></section>
+
+<section class="card"><p class="k" style="margin-top:0">🎯 VOS MISSIONS DE REPÉRAGE</p>
+<label class="chk"><input type="checkbox" data-k="r.0"><span><b>🔭 Faites le tour du quartier</b>Scannez le Raspberry avec <strong>nmap</strong>. Toute la marche à suivre est sur la page <a href="../outils/scan-de-ports/">Scan de ports</a> : la commande, le résultat attendu, et comment lire les portes.</span></label>
+<label class="chk"><input type="checkbox" data-k="r.1"><span><b>🚪 Reconnaissez les portes</b>Chaque ligne « open » est une porte. <strong>22</strong> = SSH (l’accès à la machine). <strong>8123</strong> = la maison du formateur, interdite. <strong>8124 à 8128</strong> = les cinq maisons des élèves. Notez qui se cache derrière chaque porte.</span></label>
+<label class="chk"><input type="checkbox" data-k="r.2"><span><b>🔓 La porte jamais verrouillée</b>Connectez-vous à votre maison avec le <strong>login par défaut</strong> donné par le formateur. Vous êtes entré sans rien forcer : un identifiant par défaut (admin / admin), c’est une porte qu’on n’a jamais verrouillée. Le cambrioleur les connaît tous par cœur.</span></label>
+</section>
+
+<section class="card ctx"><p class="k" style="margin-top:0">👉 LA SUITE</p><p>Première chose à faire en emménageant, au Temps 2 : <strong>changer ce mot de passe par défaut</strong> et donner à chaque habitant son propre compte. Une maison, ça se verrouille avant d’y vivre.</p></section>
+
+<section class="card"><p class="k" style="margin-top:0">📝 MON CARNET DE REPÉRAGE</p>
+<label class="f"><span>LES PORTES OUVERTES SUR LE RASPBERRY (PORT → QUI)</span><textarea data-k="r.ports" rows="4"></textarea></label>
+<label class="f"><span>CE QUE M’A APPRIS LE LOGIN PAR DÉFAUT</span><textarea data-k="r.defaut" rows="3"></textarea></label>
+</section>
+
+<section class="card"><p class="k" style="margin-top:0">🧑‍🏫 CÔTÉ FORMATEUR</p><p>Chaque maison démarre avec le <strong>même compte admin par défaut</strong>, communiqué à l’oral (par exemple <code>admin</code> / <code>admin</code>). C’est volontaire : les élèves vivent la faille des identifiants par défaut, puis la corrigent au Temps 2.</p></section>
+
+<div class="tools"><span>Vos notes restent sur cet ordinateur.</span><button type="button" class="b" id="raz">Effacer mes notes</button></div>
+<nav class="suite" aria-label="Suite du parcours"><a class="nav-b" href="../">← Le parcours</a><a class="nav-b go" href="../tp-2-construire/">Temps 2 : emménagez →</a></nav>
+</div></main>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S={};try{S=JSON.parse(localStorage.getItem('tebcc-j2-labo-v1'))||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem('tebcc-j2-labo-v1',JSON.stringify(S))}catch(e){}};
+const get=k=>k.split('.').reduce((o,p)=>o==null?o:o[p],S);
+const set=(k,v)=>{const p=k.split('.');let o=S;for(const x of p.slice(0,-1))o=o[x]=(o[x]&&typeof o[x]==='object')?o[x]:{};o[p[p.length-1]]=v;save()};
+function restore(){$$('[data-k]').forEach(el=>{const v=get(el.dataset.k);if(el.type==='checkbox')el.checked=!!v;else el.value=v==null?'':v})}
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;set(k,t.type==='checkbox'?t.checked:t.value)});
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;set(k,t.type==='checkbox'?t.checked:t.value)});
+function rows(id,cols,box){const draw=()=>{const L=get(id)||[];
+ box.innerHTML=`<table class="jt"><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr>${L.map((r,i)=>`<tr>${cols.map(c=>`<td>${c[2]?`<select data-k="${id}.${i}.${c[0]}"><option value=""></option>${c[2].map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input data-k="${id}.${i}.${c[0]}" autocomplete="off">`}</td>`).join('')}<td class="x"><button type="button" class="b" data-del="${i}" aria-label="Supprimer la ligne">×</button></td></tr>`).join('')}</table><button type="button" class="b" data-add>+ Ajouter une ligne</button>`;
+ restore()};
+ box.addEventListener('click',e=>{const L=(get(id)||[]).slice();if(e.target.closest('[data-add]')){const o={};cols.forEach(c=>o[c[0]]='');if(cols[0][0]==='h'){const d=new Date();o.h=d.toTimeString().slice(0,5)}L.push(o);set(id,L);draw()}
+  const d=e.target.closest('[data-del]');if(d){L.splice(+d.dataset.del,1);set(id,L);draw()}});
+ if(!(get(id)||[]).length){set(id,[{}])}draw()}
+const rz=$('#raz');if(rz){let armed=false;rz.addEventListener('click',()=>{if(!armed){armed=true;rz.textContent='Confirmer : tout effacer';setTimeout(()=>{armed=false;rz.textContent='Effacer mes notes'},4000);return}try{localStorage.removeItem('tebcc-j2-labo-v1')}catch(e){};location.reload()})}
+
+const F={"1": {"s": "GiKJxfya0N3BXG8Vea3bMg==", "i": "qY/RNZ0jz1nY81I6", "n": 600000, "c": "xszJL5/BniDa+VxQ/l6yaKvK3Xza65FkexvnHCoswlhQDKeJDW6jtIXuGz4Vz28eroDUQICoDGwMSKty2ydF2boaPzcMVoHbP+BwnLuHhKbVoNOzPfoQCu0jJH6lnWJAS07bdNGAeRpjoV5G7DIjE64mIvpPc3+/JjDZx4+VBsnc6dfuLb76DfnuisnJddhOGXydfXpWKRGN4Bt1L6GoC5mpScq1o5p9zO36tzDZfgBZfCQlHf/r58MDBgT+jE4XfZAlogimZRp1FMfDLt+OUSxifp6AomBgqfpVr1E83s9A4ct/yUENbVM2BU28vz3DMuSfk0aA0bzSjYs72JUMC71mG1k9j8tmV204BHNRfLQBSyJRtBZWMMH+8cNARtw3tnAFoR/pAMAVxkKts8QJJDFqgfHS75QBpd7/og2J/ikdVy0WuPwBbD+FMMt6Lo8d53Pxd7OUInWhImwd1sz8B8nOYeIa8Qut2hedZHUaQCwzcWi/k2Fs+CtlLOf4h84Z9AKT5/35wxpOKx44cQ6QWzpy9X3kqxShJLMp/GRc35Tq4GzyAZW3FxWglfZNVTqKMKhGWInnZoSi4Pm7aPbBt4445/sT1VhAi40sfsqcXMvj9l0+46zNcSIDsm2FZfw3T9kyeHdidQVK/N7XhIMjmw0lzbXTblk+hW+1DELnH5xf4DIGnNQAdP+c/xeGC0PBAzuzxz7vEkts8aS8zjmUorIxAvtKkhuBl8R+lvN+VpMD5Rz0nVilg5Cc0Sc5TEGte9L+D/taVUoSwVtSwzyUjhFbPIEXOD/RZP1amMqHN1LwhZBUuOEZegECYU3oDcSskRxxKoemBmm7yG25d6M/6QB1KiD8pzErCSrfxbx4YoBGLKZiuea/p9B21B+eJSNRu8aQCB1YM+WBYlpkZ8YFjC6DcdwcgcqPSC/iaXQ8POBlfsSG1J4/DCTY7hCyciOAag20C6Ie94O7HxwzBYYQ1g/X4bs15u++/55sezrLVK69rSRZbMG6ikPecbNxs2XPMInfC7PKbXbFCoAhsKSjdfJK0P7BHYg+Ijz5OgXWTNluBERaSCUCVaFm2JlIHN7daiujxlz7el7P0xmsGdcGv9jhs9fZiZLR9tDis+2qBd9hSmFWkmabKUecHu/iBJTDXKKVqXgqG2EOkN9rd63xK44T5ZqLPP2fbSqeJD86sN+ydKR/Qb0v4X9OZx8="}, "2": {"s": "IGelNE4WrCINdiAx+9yscw==", "i": "OCpOj9jzkisWVq7j", "n": 600000, "c": "0H2ZMa6B+FcbQy+ky8OeL3O9ibeNHRNQr2rZt3aAXp4P7UTFheFz3vGs7HVWVonkeJ4ayg3FWvwXvTaKBTneMukwKDz7YtKcbuDhwRzfAYM0KpNR6VmVsP964V6s3Qf6faSZHhxuu22qXPdDXOj4Ecaq5SV7EOKUTz0gYQWFjAg708fXAUtXxlfHzi6Bw2Nmu1XvU1YX7L4+oA6TZ95G+lcLbe5t8LiVDKEChpETvFaN5uWRTorXKBRglmm7eQgCiQ9eQoJ4MOXzUoPfO8qOKQ7lUK0znLtU2HoJJ9A4OezYnq8usIBRuzOg62IcyOLATZbQhGqNycMsK8zG8hwBFMhnxhzHcloH86AlnSN4Co+YQ02DLMYw8c2BXkBk3gf5ovyOmB7RO8tnfj6ojFfY4YFizisZfBUsGPAKVsYBlsmElh7O/vfMNNGxuqg1hmp77+ICYtx01N8AaYynhnFYqgkMJLIXJU3lDdkWXfPs3IEodYT9vNAfwurAtj7Lgq07gmnL3ikzN5yzlnSHuNW6jOfbC6MKYd9KDtFwqH6Zn0kjj06smXxlViVPI5MaD+doTTls5IE/FEiLcNXAxxKi4OPs1uTvu0Ph3bmBQnWoGFToLoMHnslZTLeTXVHB8wCjfLcJ/mPm/3VHwxRbawdAvtUggdCGby26YtXLo+ysiVMxtJXZcjX6/CczNXMleGaZFyvILxEbOdWzybjSmLWx0gof1gePL6XjAtpbxD1XqxVIvAOboeMbibNmHb2FgD03OF8ab8rH0zszIHECmmmh59VAs98YGPlMRVMkLYxh0X1sD3HgwdFNbkXQZGKso8fN7v8wYdeyj5ZbrCMUv/OUN23S1UVbtYMKnzTNASck2XMATRBGiI69Y6muCs8/lWXDPkGHHMl8G0IQ7HLVbRRF8D7OLMUtsLkRYyXGQ8B1a3kNRP/BwO+kEIK0qnUYGvCclus6FcL1S48ybfMMtMrF77TvVfbP/gurWEJuPXORIzPBVHfoWxiEebbQIA=="}, "3": {"s": "DMHAQbhSbis0ZXtHYYpunw==", "i": "E+XsFDGvNOtSMRcg", "n": 600000, "c": "rCDvJmRNNUjkSSAS/uKWEhWQuxERBNtt24dPKxlOiQnTntejgjmZSl7kviwFv2wM1PX2MsL3xG/cdZR86H7YLqgP2ZFERIrxujKczCjlTVC4HxxRx0BLhDdTmW36hRzD8HeRgl1QviPayKlOGnWlDu3emohPd4AjPST9kvhl1OMZNhJ4h1+rkzcJYPpkEUla/Ct9qIOk721Cd7jAMlDIlod97s7eJwunb7PoBnK6xYgxvtQtz1AsOpSH+F+7v+4bg4PT5vw7Ei20rSQYJnxA3Xy+JrASYrnvzohAMwMYf+neDwxkag/w9tV9/kDNBo+r3j9eqSuVTANvPPa/wYSligAdw6Gi42ZwSOm8dWjqUE9qXkOIO8KR9veRysd4UZm/Hc+zfsiEIWWJrB1BDmS4aWoW57igD52s7ahQ1mZzwofFOuw7nske1gu6FhkVprmoH66wje/aUbxY/3naUAZdhIIhT1Y4Gs9i7Jk5fqxi2MvAXmvjfx3P4OG6EX58tiguz8b3MXrKzEI4WAwsT+d5YMKGhjKF0Arc2ApMzpZbE3BH3SYk1qmw62QE5Ch+h2tIxSih6bEHtX3KvRLtPUtNa5ghZ5DC3aroWD0M9LBuD6jSVEknaJLh169HQTYHoxjRzwfGyn3MhSAOb85nIhapv/qDH6VmeXgi4cjE3alZ64mvsd8O6h2ZCwjUWmYKgQubl8cZ5t6JmzkTWwMyr+vBc3D5c0YOW7TLVGOn26cKvgVZ8Hek26gf4hUd"}, "4": {"s": "oJ2HH/uVj7FTonn07esTVw==", "i": "X7H89IaEoPqhAI5J", "n": 600000, "c": "E+3rcV6yUGeVxNfiFf5a41ygz1Jj/dWl78Lw5r+BsZ3QD0Ck11UKn1tA9Y7CSg8k2fi4sRPQpBUAEuLQ9/r3ksxCVREaZUrfJfhxdLiGTxbqz5Wxx6NHyF/safJGSrD4NUKrhzFhDvPTCufgE2f7uEAT65G/Cc/vZp4Yo38VJOPhT0ixbPD8yqj1FZEFxGmwl2T8hqhl9rif2X45tkZh1NQp4XXf7rh0MIDnDjxq0epfDzVSj45RTXXQJ17o0Efm5ewHmRqOcPiYF7vatCUkWxdyxaZv1V0AqPkv22i2unt/BNtxBdFyTBbXKLEXL/ug8bZ5gQzfO/5cOmB/tFyLYPlxm5Dj9W1BLgdux1wSe0Kq82lNkbiZijcWR+Ykac+gRmpL/q294LUiKb0d70fDydygcUMi0SX7JKwxBQ1yqFAlQ1dE5kZCUQoExyCOKwgNxNkO8bN32+XOOXcF1S0FyJTr8cnMX5YHDP2vZXMVA/9ubxqZZU7DItAYwIeS3t2wGjBWXmeG4fMy5cfiNrQ9huDW/eyH9jd5l3iycDE2vQLXx4hOwN+XdtDhecJzSQr6VsySxPVcg3Bm/JcpLxIkQXhS9my1Jf0sQXsJlMifaC1OglOrTvH0s5TAvIDIM43gdXoLVOhjcfPYcGq5yKxc1quchnc92FK+Qvt8JjmLHhuC+VUPd4fmjkqRUuyBRKp8ut+SZj/s3rghEwOiiWSHfvdjjMak2Av1Mh4SQvjCThj4TrgT1RYab9HpO8qOqsnkQPU9H1ieVdy0s8f57JTsC22lojRF/DG7eLb6W7Y9c9jZQVOJNE9/E89vgYLyt8S9jUs="}, "5": {"s": "LsAlNRD53zv2PFgS3um+sA==", "i": "jXHtWJQbmH+Lwk3i", "n": 600000, "c": "eSoG2wJAwqdCrBmeYPLgof7zLXuZhezImgbZlqgpS4RtW08rrgjr7OBBFETcG0NOaf3rq8pYgAau6GXqqlNYNa6mNVVipqq/t2yimIAylrWdoP0P+Mye7VDR20wEugrYmEvPGTf5Ximw1lvLxatAZc0ldCZONGxYMZ/VE4LSY6KA7S5yaQy21zAAKw9wUAbueZ4tSCMU+Bz3MEMkqAP3TGc2I2y/IffmK4bGv8FrDxj1DZinSeTeZqBfAhTsGeKMYHnU+TXtBe8VWNRmW1nbPO7UhMrTjSbrilhVBysTBKQQ/9pHO4cDyyHJH6XNyjINsYuNWtUIU/LSIv26bCDeWg0TDtJ7FlNkzjtpTVQN5ilhSn/AHlGFCEn+F8VuLg4CY9lTqmgWPVbYlw3ZQvp1hivntvsexeWlqza92/HGNRgs47g6PD9IsfIm4xLfJFDp4nGwO8WDFz5GJgzM8uptF5bK0oWSSEPilpVnvXhPF8zBCMjYSdBE6Ll+v0zknaJm3INleMWO8QzHhR35dK/NoR8GdYTs1WNbCedcUk9rlcTHcAPZOMWDl7ZRLpRhn6gD9oQPFav6tAojPR19AjzFVWnjtwZ9ocaVFf1ydommfkFVAgjgKMizhHjRMd/st8V3gILhFdNfYBZWIgP1twBN/fwXvlvbDT41twqtuin/3hdTgZxIXgOm+bh2ZZOXHRueQETpCKYqDzYSjDCs7X5WT0i+v9Jqjll/qDf4smH0P27J8BN0bxxXjq4vnC0EcaCnFqXPs5VqDlrznbVFTEM5j+KFnVzp7guxwFIZazg2M0g="}};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function dec(E,code){const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(E.s),iterations:E.n,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(E.i)},k,b64(E.c))))}
+function montre(m){$('#fiche').innerHTML=`<h2>Maison ${m.n} · ${esc(m.fam)} · port ${m.port}</h2><div class="hist">${m.intro.split('\n').map(l=>`<p>${esc(l)}</p>`).join('')}</div>
+<table><tr><th>Qui</th><th>Son rôle</th><th>Ce qu’il ou elle demande</th></tr>${m.membres.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>
+<p class="k">LE CODE DU COFFRE-FORT</p><p class="big-code">${esc(m.coffre)}</p><p>Le client doit pouvoir vivre normalement dans sa maison. À vous de trouver comment, sans ouvrir la porte aux intrus.</p>`}
+const _ff=$('#fform');if(_ff)_ff.addEventListener('submit',async e=>{e.preventDefault();const n=$('#fmaison').value,c=$('#fcode').value.trim().toUpperCase();if(!c)return;
+ if(!(window.crypto&&crypto.subtle)){$('#fmsg').textContent='Ouvrez le site par http://localhost pour lire la fiche.';return}
+ $('#fmsg').textContent='Vérification…';try{const m=await dec(F[n],'TEBCC-'+c);montre(m);$('#fmsg').textContent='';try{sessionStorage.setItem('tebcc-fiche',n+'|'+c)}catch(_){}}catch(_){ $('#fmsg').textContent='Code incorrect.'}});
+(async()=>{try{const v=sessionStorage.getItem('tebcc-fiche');if(v){const[n,c]=v.split('|');$('#fmaison').value=n;const m=await dec(F[n],'TEBCC-'+c);montre(m)}}catch(_){}})();
+restore();</script>
+<script>(()=>{const b=document.getElementById('theme');if(!b)return;const r=document.documentElement;const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const maj=()=>{b.textContent=cur()==='dark'?'Mode clair':'Mode sombre'};b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('tebcc-theme',n)}catch(e){}maj()});maj()})();</script>
+</body></html>

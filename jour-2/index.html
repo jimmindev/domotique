@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jour 2 : attaque et défense · Cybersécurité TEBCC</title><meta name="description" content="Formation cybersécurité TEBCC, Jour 2 : comprendre les attaques.">
+<meta name="robots" content="index,follow">
+<script>try{var t=localStorage.getItem('tebcc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef3f8,#08111f);--panel:light-dark(#fbfdff,#0d1b2e);--line:light-dark(#d5e1ec,#1d3a5c);
+--ink:light-dark(#0f1b2d,#e6f1fb);--soft:light-dark(#4a5b6e,#a9bdd2);--accent:light-dark(#0e7490,#22d3ee);
+--ok:light-dark(#047857,#34d399);--mid:light-dark(#b45309,#fbbf24);--head:#08111f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+header{background:var(--head);color:#e6f1fb;padding:clamp(18px,2.4vw,30px) clamp(16px,3.5vw,56px)}
+.wrap{max-width:1760px;margin:0 auto}
+.tag{font:700 13px/1.3 'JetBrains Mono','Courier New',monospace;color:#22d3ee}
+h1{font:700 clamp(26px,4.4vw,40px)/1.1 'Space Grotesk',Arial,sans-serif;margin:8px 0 10px;text-wrap:balance}
+header p{margin:0;color:#a9bdd2;max-width:70ch}
+.back{margin:0 0 14px!important;font-size:14px}
+.back a{color:#22d3ee;text-decoration:none;font-weight:600}
+a:focus-visible,button:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}
+main{padding:clamp(16px,2vw,28px) clamp(16px,3.5vw,56px) 48px}
+h2{font:700 22px/1.2 'Space Grotesk',Arial,sans-serif;margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.tile{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink);text-decoration:none}
+.tile:hover{border-color:var(--accent)}
+.tile .when{font:700 12px 'JetBrains Mono','Courier New',monospace;color:var(--accent);margin:0 0 4px}
+.tile b{display:block;font:700 19px/1.2 'Space Grotesk',Arial,sans-serif;margin-bottom:4px}
+.tile span{color:var(--soft);font-size:15px}
+.tile.off{opacity:.6}
+.note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 16px;margin-top:20px;color:var(--soft)}
+.note b{color:var(--ink)}
+ul.sites{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+ul.sites a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:12px;color:var(--accent);font-weight:600;text-decoration:none;background:var(--panel);overflow-wrap:anywhere}
+ul.sites small{display:block;color:var(--soft);font-weight:400}
+footer{padding:0 clamp(16px,3.5vw,56px) 32px;color:var(--soft);font-size:14px}
+header .wrap{position:relative}.theme{position:absolute;top:0;right:0;font:600 13px Inter,Arial,sans-serif;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #1d3a5c;background:transparent;color:#e6f1fb;cursor:pointer}.theme:hover{border-color:#22d3ee;color:#22d3ee}.theme:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}@media(max-width:560px){.theme{position:static;float:right;margin:0 0 8px 12px}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:clamp(16px,2.4vw,36px);align-items:start}
+.moment{margin:0 0 12px;font:700 14px 'JetBrains Mono','Courier New',monospace;color:var(--accent);letter-spacing:.1em}
+.etape{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:12px}
+.etape .num{width:44px;height:44px;border-radius:12px;background:var(--head);color:#22d3ee;display:grid;place-items:center;font:700 18px 'JetBrains Mono','Courier New',monospace}
+.etape h3{margin:0;font:700 clamp(18px,1.5vw,22px)/1.2 'Space Grotesk',Arial,sans-serif;text-wrap:balance}
+.acts{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.acts a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600}
+.acts a:hover{border-color:var(--accent);color:var(--accent)}
+.acts a.exo{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#08111f)}
+.acts a.exo:hover{filter:brightness(1.1);color:light-dark(#fff,#08111f)}
+.acts a.cle{border-style:dashed;color:var(--soft)}
+.acts svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.plus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:clamp(16px,2.4vw,36px);margin-top:clamp(20px,2.4vw,32px)}
+.plus .etape{margin-top:0}
+@media(max-width:560px){.etape{grid-template-columns:1fr}.acts{grid-column:1}.acts a{flex:1 1 auto;justify-content:center}}
+.fgate{display:flex;gap:16px;align-items:flex-start;background:var(--panel,#0d1b2e);border:1px solid var(--line,#1d3a5c);border-radius:16px;padding:22px 24px;margin-top:12px;max-width:520px}.fgate .num{flex:none}.fgate .fg-t{margin:0 0 10px;font-weight:700}.fgate .fg-row{display:flex;gap:10px;flex-wrap:wrap}.fgate input{padding:11px 14px;border-radius:10px;border:1px solid var(--line,#1d3a5c);background:var(--bg,#08111f);color:var(--ink,#e6f1fb);font:600 1rem/1 "JetBrains Mono",monospace;width:160px}.fgate input:focus{outline:2px solid var(--accent,#22d3ee);border-color:var(--accent,#22d3ee)}.fgate button{padding:11px 18px;border-radius:10px;border:0;background:var(--accent,#22d3ee);color:#06243a;font:700 1rem/1 "Inter",sans-serif;cursor:pointer}.fgate .fg-msg{margin:10px 0 0;color:#f87171;font-size:.9rem;min-height:1em}#fcontent[hidden]{display:none}</style></head><body>
+<header><div class="wrap"><button type="button" id="theme" class="theme" aria-label="Changer de thème : clair ou sombre">Mode sombre</button><p class="back"><a href="../">← Toutes les journées</a></p><div class="tag">TEBCC · CYBERSÉCURITÉ · JOUR 2</div>
+<h1>Jour 2 : attaque et défense</h1>
+<p>Un seul TP toute la journée : chacun défend sa maison connectée, et attaque celles des autres.</p></div></header>
+<main><div class="wrap"><h2 class="moment" style="color:var(--accent);margin:4px 0 0">POUR DÉMARRER</h2><div class="plus" style="margin-top:12px"><section class="etape"><div class="num" aria-hidden="true">&#9654;</div><h3>Cours d’intro : adresses IP, ports et réseaux</h3><ol class="acts"><li><a href="cours-intro-reseau/">Le cours</a></li><li><a class="exo" href="cours-intro-reseau/diapositives/">Diapositives</a></li></ol></section><section class="etape"><div class="num" aria-hidden="true">&#128203;</div><h3>Le règlement de l’atelier</h3><ol class="acts"><li><a class="exo" href="1-briefing/exercice/">Ouvrir</a></li></ol></section></div><div class="cols" style="margin-top:28px"><div><h2 class="moment">MATIN · ON VERROUILLE</h2><section class="etape"><div class="num" aria-hidden="true">1</div><h3>Repérer les portes</h3><ol class="acts"><li><a class="exo" href="tp-1-reperage/">Ouvrir</a></li></ol></section><section class="etape"><div class="num" aria-hidden="true">2</div><h3>Emménager et verrouiller</h3><ol class="acts"><li><a class="exo" href="tp-2-construire/">Ouvrir</a></li></ol></section></div><div><h2 class="moment">APRÈS-MIDI · ON ATTAQUE, PUIS ON DÉFEND</h2><section class="etape"><div class="num" aria-hidden="true">3</div><h3>L’enquête : dans la peau du cambrioleur</h3><ol class="acts"><li><a class="exo" href="tp-3-enquete/">Ouvrir</a></li></ol></section><section class="etape"><div class="num" aria-hidden="true">4</div><h3>Sécuriser la maison</h3><ol class="acts"><li><a class="exo" href="tp-4-securiser/">Ouvrir</a></li></ol></section><section class="etape"><div class="num" aria-hidden="true">5</div><h3>Le rapport de quartier</h3><ol class="acts"><li><a class="exo" href="tp-5-bilan/">Ouvrir</a></li></ol></section></div></div><h2>Pour le formateur</h2><form id="fgate" class="fgate"><div class="num" aria-hidden="true">&#128274;</div><div class="fg-body"><p class="fg-t">Accès réservé au formateur</p><div class="fg-row"><input id="fcode" type="password" inputmode="numeric" autocomplete="off" placeholder="Code du jour"><button type="submit">Déverrouiller</button></div><p class="fg-msg" id="fmsg"></p></div></form><div id="fcontent" class="plus" hidden><section class="etape"><div class="num" aria-hidden="true">&#128736;</div><h3>Outils et démos (accès direct)</h3><ol class="acts"><li><a target="_blank" rel="noopener" href="tutoriels/">Tutoriels</a></li><li><a target="_blank" rel="noopener" href="demonstration-impact/">Démo intrus</a></li><li><a target="_blank" rel="noopener" href="outils/mots-de-passe/">Mot de passe faible</a></li><li><a target="_blank" rel="noopener" href="outils/scan-de-ports/">Scan de ports</a></li><li><a target="_blank" rel="noopener" href="annuaire/">Annuaire</a></li><li><a target="_blank" rel="noopener" href="outils/jeu-des-identifiants/">Jeu des identifiants</a></li><li><a target="_blank" rel="noopener" href="outils/page-piege/">Page piège</a></li></ol></section><section class="etape"><div class="num" aria-hidden="true">▶</div><h3>La présentation complète</h3><ol class="acts"><li><a target="_blank" rel="noopener" href="presentation/">Ouvrir</a></li><li><a target="_blank" rel="noopener" href="presentation/Jour2_Cybersecurite_TEBCC.pdf">PDF</a></li></ol></section><section class="etape"><div class="num" aria-hidden="true">★</div><h3>Le guide du formateur</h3><ol class="acts"><li><a target="_blank" rel="noopener" class="cle" href="guide-formateur/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Guide</a></li></ol></section></div></div></main>
+<footer><div class="wrap">Formation animée par Jimmy Inthalangsy.</div></footer>
+<script>(function(){var f=document.getElementById("fgate"),c=document.getElementById("fcontent"),i=document.getElementById("fcode"),m=document.getElementById("fmsg");if(!f)return;function open(){f.remove();c.hidden=false;}try{if(sessionStorage.getItem("tebcc-code")==="0000")open();}catch(e){}f.addEventListener("submit",function(e){e.preventDefault();if(i.value.trim()==="0000"){try{sessionStorage.setItem("tebcc-code","0000");}catch(e){}open();}else{m.textContent="Code incorrect.";i.select();}});})();</script>
+<script>(()=>{const b=document.getElementById('theme');if(!b)return;const r=document.documentElement;const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const maj=()=>{b.textContent=cur()==='dark'?'Mode clair':'Mode sombre'};b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('tebcc-theme',n)}catch(e){}maj()});maj()})();</script>
+</body></html>

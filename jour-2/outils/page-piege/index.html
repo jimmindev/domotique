@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#111;color:#e6eef6;font:16px/1.5 "Inter",system-ui,Segoe UI,Roboto,sans-serif}
+.stage{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;background:#111;overflow:hidden}
+#stars{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+.logo{width:56px;height:56px;position:relative;z-index:1;margin:0 0 16px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.card{position:relative;z-index:1;width:100%;max-width:320px;background:#1c1c1c;border-radius:12px;padding:24px 22px 22px;box-shadow:0 16px 50px rgba(0,0,0,.5)}
+.card h1{font:400 1.35rem/1.25 "Inter",system-ui,sans-serif;color:#e9e9ea;text-align:center;margin:0 0 18px}
+.field{position:relative;margin:0 0 14px}
+.field input{width:100%;height:52px;background:#2f3033;border:0;border-bottom:1px solid #8b9095;border-radius:4px 4px 0 0;color:#eaeaea;font:400 .95rem/1 "Inter",sans-serif;padding:0 14px}
+.field input::placeholder{color:#9a9fa5}
+.field input:focus{outline:0;background:#37383b;border-bottom:2px solid #03a9f4}
+.field .eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;color:#b9bdc2;cursor:pointer}
+.opts{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 18px;font-size:.8rem;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;color:#e0e0e0;cursor:pointer;white-space:nowrap}
+.opts input{width:18px;height:18px;accent-color:#03a9f4;margin:0}
+.opts a{color:#44b6e8;text-decoration:none;white-space:nowrap}
+.submit{width:100%;height:44px;border:0;border-radius:28px;background:#03a9f4;color:#fff;font:600 1rem/1 "Inter",sans-serif;cursor:pointer}
+.submit:hover{background:#039be5}
+.foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:320px;margin:16px 0 0;color:#9a9fa5;font-size:.85rem}
+.foot a,.foot span{color:#c2c6cc;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.reveal{position:fixed;inset:0;background:rgba(5,10,18,.94);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:40px 20px;z-index:10}
+.reveal.show{display:flex}
+.panel{max-width:720px;background:#111f30;border:1px solid #2b3d54;border-radius:18px;padding:34px 36px}
+.panel .big{font:700 1.8rem/1.2 "Space Grotesk",sans-serif;color:#f87171;margin:0 0 6px}
+.panel p{line-height:1.6}
+.tell{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #223247}
+.tell:last-of-type{border-bottom:0}
+.tell .n{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(248,113,113,.16);color:#f87171;font:700 .95rem/30px "JetBrains Mono",monospace;text-align:center}
+.tell b{color:#22d3ee}
+.mono{font-family:"JetBrains Mono",monospace}
+.bad{color:#f87171}
+.panel .punch{background:#0d1826;border:1px solid #223247;border-radius:12px;padding:18px 20px;margin:20px 0 0;font-size:1.05rem}
+.panel button{margin-top:22px;background:transparent;border:1px solid #27374a;color:#e6eef6;padding:12px 20px;border-radius:10px;cursor:pointer;font:600 1rem/1 "Inter",sans-serif}
+.safe{color:#34d399}
+</style></head>
+<body>
+<div class="stage">
+  <canvas id="stars"></canvas>
+  <svg class="logo" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path fill="#18bcf2" d="M24 4c1 0 2 .4 2.8 1.1L42 18.3c1.2 1 2 2.6 2 4.3V39c0 2.8-2.2 5-5 5H9c-2.8 0-5-2.2-5-5V22.6c0-1.7.8-3.3 2-4.3L21.2 5.1C22 4.4 23 4 24 4Z"/>
+<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 14v10"/><path d="M24 24c-4 0-7 3-7 7"/><path d="M24 24c4 0 7 3 7 7"/>
+</g></svg>
+  <form class="card" id="form" autocomplete="off">
+    <h1>Bienvenue à la maison&#160;!</h1>
+    <div class="field"><input type="text" id="u" placeholder="Nom d'utilisateur" autocomplete="off"></div>
+    <div class="field"><input type="password" id="p" placeholder="Mot de passe" autocomplete="off">
+      <svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" checked> Rester connecté</label>
+      <a href="#" onclick="return false">Mot de passe oublié&#160;?</a>
+    </div>
+    <button type="submit" class="submit">Se connecter</button>
+  </form>
+  <div class="foot">
+    <span>Français&#160;▾</span>
+    <a href="#" onclick="return false">Aide <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>
+  </div>
+</div>
+<div class="reveal" id="reveal">
+  <div class="panel">
+    <p class="big">Stop, c'était un piège.</p>
+    <p><span class="safe">Rassurez-vous&#160;: cette page n'a ni lu ni enregistré ce que vous avez tapé.</span> Mais un vrai site de phishing, lui, viendrait de récupérer votre identifiant et votre mot de passe. Et vous les lui avez donnés vous-même.</p>
+    <p style="margin-top:22px"><b style="color:#22d3ee">Ce qui aurait dû vous alerter&#160;:</b></p>
+    <div class="tell"><div class="n">1</div><div><b>L'adresse n'était pas celle de votre maison.</b><br>En haut, la vraie barre d'adresse de votre navigateur affichait <span class="mono">localhost:8000/…/page-piege</span>, et non <span class="mono safe">rasp.local:8123</span> ni votre adresse en <span class="mono">192.168…</span>. Cette page avait beau être parfaitement imitée, elle n'a jamais été Home Assistant.</div></div>
+    <div class="tell"><div class="n">2</div><div><b>On vous a donné le lien.</b><br>Vous n'avez pas tapé l'adresse vous-même&#160;: on vous l'a fournie. Même quand ça vient d'une personne de confiance, <b>même de votre formateur</b>, un lien reçu peut mener à un faux site.</div></div>
+    <div class="tell"><div class="n">3</div><div><b>Les ruses classiques à connaître.</b><br>Un vrai piège imite l'adresse de très près&#160;: une lettre jumelle (<span class="mono bad">rasр.local</span> avec un «&#160;р&#160;» cyrillique au lieu d'un «&#160;r&#160;»), un port changé (<span class="mono bad">:8129</span> au lieu de <span class="mono safe">:8123</span>), un mot en trop. Le nom <b>et</b> le port comptent.</div></div>
+    <p class="punch">La leçon&#160;: ne faites jamais confiance à un lien, un QR code ou une adresse qu'on vous donne, même en formation. Tapez l'adresse vous-même, vérifiez le nom <b>et</b> le port dans la barre du navigateur, et dans le doute, ne mettez pas votre mot de passe.</p>
+    <button type="button" id="again">Revenir à la page piège</button>
+  </div>
+</div>
+<script>
+// Fond anime facon Home Assistant : reseau de particules qui derivent et se relient.
+(function(){
+  var cv=document.getElementById("stars"), ctx=cv.getContext("2d");
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var W,H,DPR,parts=[];
+  function size(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=cv.clientWidth;H=cv.clientHeight;
+    cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n=Math.min(90,Math.round(W*H/16000));
+    parts=[];
+    for(var i=0;i<n;i++){
+      parts.push({x:Math.random()*W,y:Math.random()*H,
+        vx:(Math.random()-0.5)*0.38,vy:(Math.random()-0.5)*0.38,
+        r:0.7+Math.random()*1.7});
+    }
+  }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<-10)p.x=W+10; if(p.x>W+10)p.x=-10;
+      if(p.y<-10)p.y=H+10; if(p.y>H+10)p.y=-10;
+    }
+    // liens entre particules proches
+    for(var a=0;a<parts.length;a++){
+      for(var b=a+1;b<parts.length;b++){
+        var dx=parts[a].x-parts[b].x,dy=parts[a].y-parts[b].y,d=dx*dx+dy*dy;
+        if(d<16900){
+          var o=(1-Math.sqrt(d)/130)*0.22;
+          ctx.strokeStyle="rgba(86,112,138,"+o.toFixed(3)+")";
+          ctx.lineWidth=1;ctx.beginPath();
+          ctx.moveTo(parts[a].x,parts[a].y);ctx.lineTo(parts[b].x,parts[b].y);ctx.stroke();
+        }
+      }
+    }
+    // points
+    for(var k=0;k<parts.length;k++){
+      var q=parts[k];
+      ctx.fillStyle="rgba(174,188,203,0.55)";
+      ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,6.283);ctx.fill();
+    }
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  size();frame();
+  var t;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(function(){size();if(reduce)frame();},150);});
+})();
+// Page de sensibilisation : au clic, on ne lit rien, on affiche seulement la revelation.
+document.getElementById("form").addEventListener("submit",function(e){
+  e.preventDefault();
+  document.getElementById("reveal").classList.add("show");
+  window.scrollTo(0,0);
+});
+document.getElementById("again").addEventListener("click",function(){
+  document.getElementById("reveal").classList.remove("show");
+  document.getElementById("u").value="";document.getElementById("p").value="";
+});
+</script>
+</body></html>
